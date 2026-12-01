@@ -25,6 +25,9 @@ public class Consulta implements Serializable {
     @Column(name = "correo", nullable = false, length = 150)
     private String correo;
 
+    @Column(name = "asunto", nullable = false, length = 150)
+    private String asunto;
+
     @Column(name = "mensaje", nullable = false, columnDefinition = "TEXT")
     private String mensaje;
 

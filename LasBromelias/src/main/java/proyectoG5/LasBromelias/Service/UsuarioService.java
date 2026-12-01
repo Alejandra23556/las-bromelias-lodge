@@ -1,140 +1,147 @@
 package proyectoG5.LasBromelias.Service;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import proyectoG5.LasBromelias.Domain.Rol;
 import proyectoG5.LasBromelias.Domain.Usuario;
+import proyectoG5.LasBromelias.Repository.RolRepository;
 import proyectoG5.LasBromelias.Repository.UsuarioRepository;
 
 @Service
 @RequiredArgsConstructor
-public class UsuarioService implements UserDetailsService {
+public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
-    //Seguridad de Springboot para contraseñas
-    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final RolRepository rolRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    //Buscar Usuarios por su correo
-    @Override
+    //Traer Usuarios
     @Transactional(readOnly = true)
-    public UserDetails loadUserByUsername(String correo) throws UsernameNotFoundException {
-        if (correo == null || correo.trim().isEmpty()) {
-            throw new UsernameNotFoundException("Debe indicar el correo.");
-        }
-
-        Optional<Usuario> resultado = usuarioRepository.findByCorreo(correo.trim().toLowerCase());
-        if (!resultado.isPresent()) {
-            throw new UsernameNotFoundException("No existe una cuenta con ese correo.");
-        }
-
-        Usuario usuario = resultado.get();
-
-        //Spring Security
-        return org.springframework.security.core.userdetails.User.withUsername(usuario.getCorreo())
-                .password(usuario.getContrasena())
-                .authorities(usuario.getRol())
-                .disabled(!usuario.getActivo())
-                .build();
+    public List<Usuario> getUsuarios(boolean soloActivos) {
+        return soloActivos ? usuarioRepository.findByActivoTrue() : usuarioRepository.findAll();
     }
 
-    //Traer todos los usuarios
     @Transactional(readOnly = true)
-    public List<Usuario> getUsuarios(boolean activo) {
-        if (activo) {
-            return usuarioRepository.findByActivoTrue();
-        }
-        return usuarioRepository.findAll();
-    }
+    public Optional<Usuario> getUsuario(Long idUsuario) { return usuarioRepository.findById(idUsuario); }
 
-    //Traer solo un usuario
     @Transactional(readOnly = true)
-    public Optional<Usuario> getUsuario(Long idUsuario) {
-        return usuarioRepository.findById(idUsuario);
+    public Optional<Usuario> getUsuarioPorUsername(String username) {
+        if (username == null || username.isBlank()) return Optional.empty();
+        return usuarioRepository.findByUsernameAndActivoTrue(username.trim());
     }
 
     @Transactional(readOnly = true)
     public Optional<Usuario> getUsuarioPorCorreo(String correo) {
-        if (correo == null || correo.trim().isEmpty()) {
-            return Optional.empty();
-        }
+        if (correo == null || correo.isBlank()) return Optional.empty();
         return usuarioRepository.findByCorreo(correo.trim().toLowerCase());
     }
 
-    //Guardar o actualizar datos de usuario
-    //Inicialmente todas las cuentas son cliente, las cuentas de Staff se crean de forma separada por
-    //motivos de seguridad
+    //Get usuario por username o correo
+    @Transactional(readOnly = true)
+    public Optional<Usuario> getUsuarioPorUsernameOCorreo(String username, String correo) {
+        String usernameNormalizado = limpiarOpcional(username);
+        String correoNormalizado = limpiarOpcional(correo);
+
+        if (correoNormalizado != null) correoNormalizado = correoNormalizado.toLowerCase(java.util.Locale.ROOT);
+        if (usernameNormalizado == null && correoNormalizado == null) return Optional.empty();
+
+        return usuarioRepository.findByUsernameOrCorreo(usernameNormalizado, correoNormalizado);
+    }
+
+    @Transactional(readOnly = true)
+    public boolean existeUsuarioPorUsernameOCorreo(String username, String correo) {
+        String usernameNormalizado = limpiarOpcional(username);
+        String correoNormalizado = limpiarOpcional(correo);
+
+        if (correoNormalizado != null) correoNormalizado = correoNormalizado.toLowerCase(java.util.Locale.ROOT);
+        if (usernameNormalizado == null && correoNormalizado == null) return false;
+
+        return usuarioRepository.existsByUsernameOrCorreo(usernameNormalizado, correoNormalizado);
+    }
+
+    //Guardar usuario nuevo al registrarse, o permite editar datos de un usuario existente.
     @Transactional
     public Usuario save(Usuario usuario) {
-        if (usuario == null) {
-            throw new IllegalArgumentException("Debe indicar los datos del usuario.");
-        }
-        if (usuario.getCorreo() == null || usuario.getCorreo().trim().isEmpty()) {
-            throw new IllegalArgumentException("El correo es obligatorio.");
-        }
+        if (usuario == null) throw new IllegalArgumentException("Debe indicar los datos del usuario.");
+        if (usuario.getUsername() == null || usuario.getUsername().isBlank()) throw new IllegalArgumentException("El nombre de usuario es obligatorio.");
+        if (usuario.getCorreo() == null || usuario.getCorreo().isBlank()) throw new IllegalArgumentException("El correo es obligatorio.");
 
+        usuario.setUsername(usuario.getUsername().trim());
         usuario.setCorreo(usuario.getCorreo().trim().toLowerCase());
 
-        //Validacion de datos
+        //Validaciones en la creación del usuario
         if (usuario.getId() == null) {
-            if (usuarioRepository.existsByCorreo(usuario.getCorreo())) {
-                throw new IllegalArgumentException("Ya existe un usuario con ese correo.");
-            }
-            if (usuario.getContrasena() == null || usuario.getContrasena().trim().isEmpty()) {
-                throw new IllegalArgumentException("La contraseña es obligatoria.");
-            }
+            if (usuarioRepository.existsByCorreo(usuario.getCorreo())) throw new IllegalArgumentException("Ya existe un usuario con ese correo.");
+            if (usuarioRepository.existsByUsername(usuario.getUsername())) throw new IllegalArgumentException("Ya existe ese nombre de usuario.");
+            if (usuario.getPassword() == null || usuario.getPassword().isBlank()) throw new IllegalArgumentException("La contraseña es obligatoria.");
 
-            usuario.setContrasena(passwordEncoder.encode(usuario.getContrasena()));
-            usuario.setRol("ROLE_CLIENT");
+            usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
             usuario.setActivo(true);
             usuario.setFechaRegistro(LocalDateTime.now());
+
+            Rol rolUsuario = rolRepository.findByRolIgnoreCase("USER").orElseGet(() -> {
+                Rol rol = new Rol();
+                rol.setRol("USER");
+                return rolRepository.save(rol);
+            });
+
+            usuario.getRoles().clear();
+            usuario.getRoles().add(rolUsuario);
+
+
         } else {
-            Optional<Usuario> resultado = usuarioRepository.findById(usuario.getId());
-            if (!resultado.isPresent()) {
-                throw new IllegalArgumentException("El usuario no existe.");
-            }
-            Usuario usuarioActual = resultado.get();
+            Usuario actual = usuarioRepository.findById(usuario.getId()).orElseThrow(() -> new IllegalArgumentException("El usuario no existe."));
+            if (usuarioRepository.existsByCorreoAndIdNot(usuario.getCorreo(), usuario.getId())) throw new IllegalArgumentException("Ya existe otro usuario con ese correo.");
+            if (usuarioRepository.existsByUsernameAndIdNot(usuario.getUsername(), usuario.getId())) throw new IllegalArgumentException("Ese nombre de usuario ya está en uso.");
 
-            if (usuarioRepository.existsByCorreoAndIdNot(usuario.getCorreo(), usuario.getId())) {
-                throw new IllegalArgumentException("Ya existe otro usuario con ese correo.");
-            }
+            actual.setUsername(usuario.getUsername());
+            actual.setCorreo(usuario.getCorreo());
+            actual.setTelefono(usuario.getTelefono());
 
-            if (usuario.getContrasena() == null || usuario.getContrasena().trim().isEmpty()) {
-                usuario.setContrasena(usuarioActual.getContrasena());
-            } else {
-                usuario.setContrasena(passwordEncoder.encode(usuario.getContrasena()));
-            }
+            if (usuario.getPassword() != null && !usuario.getPassword().isBlank()) actual.setPassword(passwordEncoder.encode(usuario.getPassword()));
+            if (usuario.getActivo() != null) actual.setActivo(usuario.getActivo());
 
-            if (usuario.getRol() == null || usuario.getRol().trim().isEmpty()) {
-                usuario.setRol(usuarioActual.getRol());
-            }
-            if (usuario.getActivo() == null) {
-                usuario.setActivo(usuarioActual.getActivo());
-            }
-            usuario.setFechaRegistro(usuarioActual.getFechaRegistro());
+            return usuarioRepository.save(actual);
         }
-
         return usuarioRepository.save(usuario);
     }
 
-    //Eliminacion de usuario (el usuario solo pasa a ser inactivo)
+    //Eliminar Usuario
     @Transactional
     public void delete(Long idUsuario) {
-        Optional<Usuario> resultado = usuarioRepository.findById(idUsuario);
-        if (!resultado.isPresent()) {
-            throw new IllegalArgumentException("El usuario con ID " + idUsuario + " no existe.");
-        }
-
-        Usuario usuario = resultado.get();
+        Usuario usuario = usuarioRepository.findById(idUsuario).orElseThrow(() -> new IllegalArgumentException("El usuario con ID " + idUsuario + " no existe."));
         usuario.setActivo(false);
         usuarioRepository.save(usuario);
     }
+
+    //Añadir un rol a un usuario existente. El controlador debe restringir esta operación a ADMIN.
+    @Transactional
+    public Usuario asignarRolPorUsername(String username, String nombreRol) {
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("Debe indicar el nombre de usuario.");
+        }
+        if (nombreRol == null || nombreRol.isBlank()) {
+            throw new IllegalArgumentException("Debe indicar el rol.");
+        }
+
+        Usuario usuario = usuarioRepository.findByUsername(username.trim())
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado: " + username));
+        String nombreNormalizado = nombreRol.trim().replaceFirst("^ROLE_", "");
+        Rol rol = rolRepository.findByRolIgnoreCase(nombreNormalizado)
+                .orElseThrow(() -> new IllegalArgumentException("El rol no existe: " + nombreRol));
+
+        usuario.getRoles().add(rol);
+        return usuarioRepository.save(usuario);
+    }
+
+    private String limpiarOpcional(String valor) {
+        return valor == null || valor.isBlank() ? null : valor.trim();
+    }
 }
+
+
 

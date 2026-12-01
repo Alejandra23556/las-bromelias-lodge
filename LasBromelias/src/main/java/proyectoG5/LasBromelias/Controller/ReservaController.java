@@ -45,7 +45,7 @@ public class ReservaController {
             Model model) {
 
         try {
-            Optional<Usuario> resultadoUsuario = usuarioService.getUsuarioPorCorreo(principal.getName());
+            Optional<Usuario> resultadoUsuario = usuarioService.getUsuarioPorUsername(principal.getName());
             if (!resultadoUsuario.isPresent()) {
                 throw new IllegalArgumentException("No se encontró el usuario de la sesión.");
             }
@@ -71,3 +71,4 @@ public class ReservaController {
         }
     }
 }
+

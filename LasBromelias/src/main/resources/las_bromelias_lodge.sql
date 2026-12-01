@@ -18,16 +18,39 @@ USE las_bromelias_lodge;
 
 CREATE TABLE IF NOT EXISTS usuario (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  nombre VARCHAR(100) NOT NULL,
-  apellidos VARCHAR(100) NOT NULL,
+  username VARCHAR(100) NOT NULL,
   correo VARCHAR(150) NOT NULL,
-  contrasena VARCHAR(255) NOT NULL COMMENT 'Hash BCrypt; nunca almacenar texto plano',
+  password VARCHAR(255) NOT NULL COMMENT 'Hash BCrypt; nunca almacenar texto plano',
   telefono VARCHAR(20) NULL,
-  rol ENUM('ROLE_CLIENT', 'ROLE_RECEPTION', 'ROLE_ADMIN') NOT NULL DEFAULT 'ROLE_CLIENT',
   activo BOOLEAN NOT NULL DEFAULT TRUE,
   fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uk_usuario_correo (correo)
+  UNIQUE KEY uk_usuario_correo (correo),
+  UNIQUE KEY uk_usuario_username (username)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS rol (
+  id_rol INT NOT NULL AUTO_INCREMENT,
+  rol VARCHAR(25) NOT NULL,
+  PRIMARY KEY (id_rol),
+  UNIQUE KEY uk_rol_nombre (rol)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS usuario_rol (
+  id_usuario BIGINT UNSIGNED NOT NULL,
+  id_rol INT NOT NULL,
+  PRIMARY KEY (id_usuario, id_rol),
+  CONSTRAINT fk_usuario_rol_usuario FOREIGN KEY (id_usuario) REFERENCES usuario (id),
+  CONSTRAINT fk_usuario_rol_rol FOREIGN KEY (id_rol) REFERENCES rol (id_rol)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS ruta (
+  id_ruta INT NOT NULL AUTO_INCREMENT,
+  ruta VARCHAR(255) NOT NULL,
+  requiere_rol BOOLEAN NOT NULL DEFAULT FALSE,
+  id_rol INT NULL,
+  PRIMARY KEY (id_ruta),
+  CONSTRAINT fk_ruta_rol FOREIGN KEY (id_rol) REFERENCES rol (id_rol)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS cabana (
@@ -124,6 +147,7 @@ CREATE TABLE IF NOT EXISTS consulta (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   nombre VARCHAR(100) NOT NULL,
   correo VARCHAR(150) NOT NULL,
+  asunto VARCHAR(150) NOT NULL,
   mensaje TEXT NOT NULL,
   fecha DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -144,6 +168,20 @@ CREATE TABLE IF NOT EXISTS bitacora_reserva (
 ) ENGINE=InnoDB;
 
 
+INSERT IGNORE INTO rol (rol) VALUES ('USER'), ('RECEPCION'), ('ADMIN');
+INSERT IGNORE INTO ruta (ruta, requiere_rol) VALUES
+  ('/', FALSE), ('/cabanas', FALSE), ('/login', FALSE), ('/registro/**', FALSE),
+  ('/acceso_denegado', FALSE), ('/css/**', FALSE), ('/js/**', FALSE),
+  ('/img/**', FALSE), ('/uploads/**', FALSE), ('/webjars/**', FALSE);
+INSERT IGNORE INTO ruta (ruta, requiere_rol, id_rol)
+SELECT '/cliente/**', TRUE, id_rol FROM rol WHERE rol = 'USER';
+INSERT IGNORE INTO ruta (ruta, requiere_rol, id_rol)
+SELECT '/recepcion/**', TRUE, id_rol FROM rol WHERE rol = 'RECEPCION';
+INSERT IGNORE INTO ruta (ruta, requiere_rol, id_rol)
+SELECT '/admin', TRUE, id_rol FROM rol WHERE rol = 'ADMIN';
+INSERT IGNORE INTO ruta (ruta, requiere_rol, id_rol)
+SELECT '/admin/**', TRUE, id_rol FROM rol WHERE rol = 'ADMIN';
+
 --- Datos de prueba
 
 INSERT INTO cabana (nombre, descripcion, num_habitaciones, descripcion_camas, capacidad, precio_crc, precio_usd, foto_url, estado)
@@ -156,12 +194,15 @@ SELECT 'Cabaña #2', 'Cabaña con terraza y senderos.', 2, 'Una cama matrimonial
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM cabana WHERE nombre = 'Cabaña #2');
 
-INSERT INTO usuario (nombre, apellidos, correo, contrasena, telefono, rol, activo, fecha_registro)
-VALUES ('Cliente', 'De Prueba', 'cliente@example.com', '$2a$10$66ZrEJZGZd5XtbAGG2YwROzjFGMA7kXApOhMkZ63/qtHQzzSuvL.i', '88880000', 'ROLE_CLIENT', TRUE, CURRENT_TIMESTAMP)
+INSERT INTO usuario (username, correo, password, telefono, activo, fecha_registro)
+VALUES ('cliente', 'cliente@example.com', '$2a$10$66ZrEJZGZd5XtbAGG2YwROzjFGMA7kXApOhMkZ63/qtHQzzSuvL.i', '88880000', TRUE, CURRENT_TIMESTAMP)
 ON DUPLICATE KEY UPDATE
-    contrasena = '$2a$10$66ZrEJZGZd5XtbAGG2YwROzjFGMA7kXApOhMkZ63/qtHQzzSuvL.i',
-    rol = 'ROLE_CLIENT',
+    password = '$2a$10$66ZrEJZGZd5XtbAGG2YwROzjFGMA7kXApOhMkZ63/qtHQzzSuvL.i',
     activo = TRUE;
+
+INSERT IGNORE INTO usuario_rol (id_usuario, id_rol)
+SELECT u.id, r.id_rol FROM usuario u JOIN rol r ON r.rol = 'USER'
+WHERE u.correo = 'cliente@example.com';
 
 
 INSERT INTO reserva (codigo, usuario_id, cabana_id, fecha_entrada, fecha_salida, cantidad_huespedes, lleva_mascotas, moneda, precio_noche_aplicado, total, estado, origen, fecha_creacion, fecha_limite_pago)
@@ -173,5 +214,8 @@ INSERT INTO reserva (codigo, usuario_id, cabana_id, fecha_entrada, fecha_salida,
 SELECT 'RES-PRUEBA-002', (SELECT id FROM usuario WHERE correo = 'cliente@example.com' LIMIT 1), (SELECT id FROM cabana WHERE nombre = 'Cabaña #2' ORDER BY id LIMIT 1), '2027-01-15', '2027-01-17', 2, FALSE, 'USD', 90.00, 180.00, 'CONFIRMADA', 'WEB', CURRENT_TIMESTAMP, NULL
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM reserva WHERE codigo = 'RES-PRUEBA-002');
+
+
+
 
 

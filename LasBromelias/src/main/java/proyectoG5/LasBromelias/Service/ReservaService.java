@@ -41,8 +41,8 @@ public class ReservaService {
 
     //Obtener las reservas del usuario que inició sesión
     @Transactional(readOnly = true)
-    public List<Reserva> getReservasPorUsuario(String correo) {
-        return reservaRepository.findByUsuario_CorreoOrderByFechaCreacionDesc(correo);
+    public List<Reserva> getReservasPorUsuario(String username) {
+        return reservaRepository.findByUsuario_UsernameOrderByFechaCreacionDesc(username);
     }
 
     //Obtener solo una reserva
@@ -282,6 +282,10 @@ public class ReservaService {
         }
         return false;
     }
+
+
 }
+
+
 
 

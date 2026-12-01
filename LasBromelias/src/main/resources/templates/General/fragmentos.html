@@ -1,6 +1,6 @@
 <!-- Head Reutilizable -->
 
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:fragment="head">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,10 +36,10 @@
                         <a class="nav-link custom-link" th:href="@{/cabanas}">Cabañas</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link custom-link" href="#">Información</a>
+                        <a class="nav-link custom-link" th:href="@{/informacion}">Información</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link custom-link" href="#">Contacto</a>
+                        <a class="nav-link custom-link" th:href="@{/contacto}">Contacto</a>
                     </li>
                 </ul>
 
@@ -47,13 +47,14 @@
                 <div class="d-flex align-items-center gap-3">
                     <a href="?lang=en" class="text-decoration-none fw-semibold custom-link small">ES/EN</a>
 
-                    <a th:href="@{/login}" class="btn btn-outline-custom rounded-3 px-3 py-1 text-nowrap">
-                        Iniciar Sesión
-                    </a>
-
-                    <a th:href="@{/registro/nuevo}" class="btn btn-custom rounded-3 px-3 py-1 text-nowrap">
-                        Registrarse
-                    </a>
+                    <span sec:authorize="isAuthenticated()" sec:authentication="name" class="small fw-bold text-nowrap"></span>
+                    <a sec:authorize="hasRole('ROLE_USER') or hasRole('ROLE_ADMIN')" th:href="@{/cliente/inicio}" class="btn btn-outline-custom rounded-3 px-3 py-1 text-nowrap">Mis reservas</a>
+                    <a sec:authorize="isAnonymous()" th:href="@{/login}" class="btn btn-outline-custom rounded-3 px-3 py-1 text-nowrap">Iniciar Sesión</a>
+                    <a sec:authorize="isAnonymous()" th:href="@{/registro/nuevo}" class="btn btn-custom rounded-3 px-3 py-1 text-nowrap">Registrarse</a>
+                    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="m-0">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button type="submit" class="btn btn-custom rounded-3 px-3 py-1 text-nowrap">Cerrar sesión</button>
+                    </form>
                 </div>
 
             </div>
@@ -118,7 +119,8 @@
         <div class="reserva-inicio-info">
             <h2>Realiza tu Reservación en Pocos Minutos</h2>
             <p>Explora fechas disponibles, añade servicios extra y asegura tu cabaña al instante.</p>
-            <a class="btn btn-reserva-inicio" th:href="@{/registro/nuevo}">Reserva Aqui</a>
+            <a sec:authorize="isAnonymous()" class="btn btn-reserva-inicio" th:href="@{/registro/nuevo}">Reserva Aquí</a>
+            <a sec:authorize="hasRole('ROLE_USER') or hasRole('ROLE_ADMIN')" class="btn btn-reserva-inicio" th:href="@{/cliente/reservas/nueva}">Reserva Aquí</a>
         </div>
         <div class="reserva-inicio-galeria" aria-label="Vistas exteriores de las cabañas">
             <img th:src="@{/uploads/cabanas/cabaña1.jpeg}" alt="Vista exterior de una cabaña de madera">
@@ -126,3 +128,10 @@
         </div>
     </section>
 </main>
+
+
+
+
+
+
+

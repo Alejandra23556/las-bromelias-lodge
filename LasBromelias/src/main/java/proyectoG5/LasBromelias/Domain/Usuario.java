@@ -3,6 +3,9 @@ package proyectoG5.LasBromelias.Domain;
 import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -16,31 +19,34 @@ public class Usuario implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+    @Column(name = "id_usuario")
     private Long id;
 
-    @Column(name = "nombre", nullable = false, length = 100)
-    private String nombre;
-
-    @Column(name = "apellidos", nullable = false, length = 100)
-    private String apellidos;
+    @Column(name = "username", nullable = false, unique = true, length = 100)
+    private String username;
 
     @Column(name = "correo", nullable = false, unique = true, length = 150)
     private String correo;
 
-    @Column(name = "contrasena", nullable = false, length = 255)
-    private String contrasena;
+    @Column(name = "password", nullable = false, length = 255)
+    private String password;
 
     @Column(name = "telefono", length = 20)
     private String telefono;
-
-    @Column(name = "rol", nullable = false, length = 30)
-    private String rol;
 
     @Column(name = "activo", nullable = false)
     private Boolean activo;
 
     @Column(name = "fecha_registro", nullable = false)
     private LocalDateTime fechaRegistro;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "usuario_rol",
+            joinColumns = @JoinColumn(name = "id_usuario"),
+            inverseJoinColumns = @JoinColumn(name = "id_rol")
+    )
+    private Set<Rol> roles= new HashSet<>();
 }
+
 

@@ -1,4 +1,4 @@
-package proyectoG5.LasBromelias.Config;
+package proyectoG5.LasBromelias;
 
 import java.nio.file.Path;
 import org.springframework.beans.factory.annotation.Value;

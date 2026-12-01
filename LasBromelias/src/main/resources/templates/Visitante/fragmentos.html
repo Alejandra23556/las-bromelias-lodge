@@ -60,3 +60,122 @@
         </div>
     </div>
 </section>
+
+
+<!-- Fragmento para mostrar clima del lugar-->
+
+<div th:fragment="climaActual" class="p-4 mb-4"
+     style="background: linear-gradient(120deg, #D9CDB8, #ffffff); border-left: 6px solid #4A2E1B; border-radius: 12px; color: #2D1A0E;">
+
+    <h2 class="h4 fw-bold mb-3" style="color: #2D1A0E; font-size: 1.5rem;">Clima habitual del lugar</h2>
+
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-4 ps-sm-3 pb-2">
+
+        <div class="d-flex align-items-center justify-content-center"
+             style="background-color: #f1f3f5; border-radius: 8px; width: 215px; height: 74px; flex-shrink: 0;">
+            <i class="fa-solid fa-cloud-sun fs-1" style="color: #4A2E1B;"></i>
+        </div>
+
+        <!-- Descripción fija -->
+        <p class="mb-0" style="color: #4A2E1B; font-size: 1.05rem; line-height: 1.5; max-width: 540px;">
+            Clima fresco de montaña con temperaturas promedio entre 10 °C y 18 °C.
+            Se recomienda traer abrigo ligero y ropa impermeable para las tardes de neblina.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Fragmento para mostrar un formulario de contacto-->
+
+<section th:fragment="contacto" class="py-5 bg-white" style="color: #4a2e1b;">
+    <div class="container" style="max-width: 980px;">
+
+        <!-- Título principal centrado -->
+        <h1 class="text-center fw-bold mb-5" style="color: #4a2e1b; font-size: 2.4rem;">
+            Contáctanos
+        </h1>
+
+        <div class="row align-items-center g-4 g-lg-5">
+
+            <!-- Columna izquierda: Mensaje y texto alineados a la derecha -->
+            <div class="col-md-5 text-md-end pe-md-4">
+                <h2 class="fw-bold mb-3" style="color: #4a2e1b; font-size: 1.85rem; line-height: 1.2;">
+                    Tus mensajes y<br>
+                    Sugerencias nos<br>
+                    Importan
+                </h2>
+                <p class="mb-0 ms-md-auto"
+                   style="color: #6e4f3a; font-size: 0.92rem; line-height: 1.5; max-width: 280px;">
+                    En Las Bromelias Lodge nos encanta escuchar tus consultas, comentarios y sugerencias
+                    para mejorar tu estadía en la montaña.
+                </p>
+            </div>
+
+            <!-- Columna derecha: Tarjeta beige redondeada con formulario -->
+            <div class="col-md-7">
+                <div class="p-4 p-sm-5"
+                     style="background-color: #e8e3d5; border-radius: 14px;">
+
+                    <form th:action="@{/contacto}" th:object="${consulta}" method="post">
+                        <div th:if="${consultaError}" class="alert alert-danger" role="alert" th:text="${consultaError}"></div>
+                        <div th:if="${param.enviado}" class="alert alert-success" role="status">
+                            Tu mensaje se guardó correctamente. Gracias por contactarnos.
+                        </div>
+                        <div class="mb-3">
+                            <input type="text"
+                                   th:field="*{nombre}"
+                                   class="form-control shadow-none"
+                                   placeholder="Nombre Completo"
+                                   maxlength="100"
+                                   required
+                                   style="background-color: #ffffff; border: 1px solid #9e8c7a; border-radius: 7px; padding: 8px 12px; font-size: 0.92rem; color: #4a2e1b;">
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="email"
+                                   th:field="*{correo}"
+                                   class="form-control shadow-none"
+                                   placeholder="Correo Electronico"
+                                   maxlength="150"
+                                   required
+                                   style="background-color: #ffffff; border: 1px solid #9e8c7a; border-radius: 7px; padding: 8px 12px; font-size: 0.92rem; color: #4a2e1b;">
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="text"
+                                   th:field="*{asunto}"
+                                   class="form-control shadow-none"
+                                   placeholder="Asunto"
+                                   maxlength="150"
+                                   required
+                                   style="background-color: #ffffff; border: 1px solid #9e8c7a; border-radius: 7px; padding: 8px 12px; font-size: 0.92rem; color: #4a2e1b;">
+                        </div>
+
+                        <div class="mb-4">
+                <textarea rows="4"
+                          th:field="*{mensaje}"
+                          class="form-control shadow-none"
+                          placeholder="Mensaje o Sugerencia"
+                          required
+                          style="background-color: #ffffff; border: 1px solid #9e8c7a; border-radius: 7px; padding: 10px 12px; font-size: 0.92rem; color: #4a2e1b; resize: none;"></textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit"
+                                    class="btn fw-semibold text-white"
+                                    style="background-color: #4a2e1b; border: none; border-radius: 6px; padding: 7px 46px; font-size: 0.95rem;">
+                                Enviar
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+

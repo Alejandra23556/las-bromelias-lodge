@@ -3,7 +3,6 @@ package proyectoG5.LasBromelias;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.ImportResource;
 import org.springframework.context.support.ResourceBundleMessageSource;
 import java.nio.file.Path;
 import org.springframework.web.servlet.LocaleResolver;
@@ -19,7 +18,6 @@ import org.thymeleaf.templatemode.TemplateMode;
 import java.util.Locale;
 
 @Configuration
-@ImportResource("classpath:security.xml")
 public class ProjectConfig implements WebMvcConfigurer {
 
 //    @Override
@@ -81,4 +79,5 @@ public class ProjectConfig implements WebMvcConfigurer {
         return messageSource;
     }
 }
+
 
