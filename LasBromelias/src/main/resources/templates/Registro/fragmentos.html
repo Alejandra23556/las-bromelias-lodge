@@ -1,20 +1,85 @@
-<!-- Fragmento Registro -->
+<!-- Fragmento Registro (nuevo usuario) -->
 
 <div th:fragment="formRegistro" class="card-auth p-4 rounded-2 shadow-sm">
-    <form th:action="@{/registro}" th:object="${usuarioRegistro}" method="post">
+    <form th:action="@{/registro/crearUsuario}" th:object="${usuarioRegistro}" method="post">
 
-        <h4 class="mb-3 fw-semibold text-center" style="color: #2D1A0E;">Nuevo Usuario</h4>
+        <h4 class="mb-2 fw-semibold text-center" style="color: #2D1A0E;" th:text="#{registro.nuevo.titulo}">Nuevo Usuario</h4>
+        <p class="text-muted small text-center mb-3" th:text="#{registro.nuevo.descripcion}">Te enviaremos un correo para activar tu cuenta y definir tu contraseña.</p>
 
         <p th:if="${registroError}" th:text="${registroError}" class="text-danger"></p>
 
-        <div class="mb-3"><label for="usernameRegistro" class="form-label text-dark small fw-semibold">Nombre de usuario</label>
-            <input type="text" id="usernameRegistro" th:field="*{username}" class="form-control rounded-1 border-0 py-2" placeholder="Nombre de usuario" required></div>
-        <div class="mb-3"><label for="correoRegistro" class="form-label text-dark small fw-semibold">Correo Electrónico</label>
-            <input type="email" id="correoRegistro" th:field="*{correo}" class="form-control rounded-1 border-0 py-2" placeholder="Correo Electrónico" required></div>
-        <div class="mb-4"><label for="passwordRegistro" class="form-label text-dark small fw-semibold">Contraseña</label>
-            <input type="password" id="passwordRegistro" th:field="*{password}" class="form-control rounded-1 border-0 py-2" placeholder="Contraseña" required></div>
-        <div class="d-grid"><button type="submit" class="btn btn-auth-submit rounded-1 py-2 fw-semibold">Registrarme</button></div>
+        <div class="mb-3"><label for="usernameRegistro" class="form-label text-dark small fw-semibold" th:text="#{registro.campo.username}">Nombre de usuario</label>
+            <input type="text" id="usernameRegistro" th:field="*{username}" class="form-control rounded-1 border-0 py-2" th:placeholder="#{registro.campo.username}" maxlength="100" required autocomplete="username"></div>
+        <div class="mb-3"><label for="correoRegistro" class="form-label text-dark small fw-semibold" th:text="#{registro.campo.correo}">Correo Electrónico</label>
+            <input type="email" id="correoRegistro" th:field="*{correo}" class="form-control rounded-1 border-0 py-2" th:placeholder="#{registro.campo.correo}" maxlength="150" required autocomplete="email"></div>
+        <div class="mb-4"><label for="telefonoRegistro" class="form-label text-dark small fw-semibold" th:text="#{registro.campo.telefono}">Número de teléfono</label>
+            <input type="tel" id="telefonoRegistro" th:field="*{telefono}" class="form-control rounded-1 border-0 py-2" th:placeholder="#{registro.campo.telefono.placeholder}" maxlength="20" pattern="[0-9+\-\s()]{7,20}" th:title="#{registro.campo.telefono.formato}" autocomplete="tel"></div>
+        <div class="d-grid"><button type="submit" class="btn btn-auth-submit rounded-1 py-2 fw-semibold" th:text="#{registro.nuevo.boton}">Registrarme</button></div>
+
+        <p class="text-center small mt-3 mb-0"><span th:text="#{registro.nuevo.tienesCuenta}">¿Ya tienes cuenta?</span>
+            <a th:href="@{/login}" class="fw-semibold" style="color: #4A2E1B;" th:text="#{registro.nuevo.iniciaSesion}">Inicia sesión</a></p>
     </form>
+</div>
+
+
+<!-- Fragmento Activar cuenta (llega desde el enlace del correo) -->
+
+<div th:fragment="formActiva" class="card-auth p-4 rounded-2 shadow-sm">
+    <form th:action="@{/registro/activar}" method="post">
+
+        <h4 class="mb-2 fw-semibold text-center" style="color: #2D1A0E;" th:text="#{registro.activa.titulo}">Activar Cuenta</h4>
+        <p class="text-muted small text-center mb-3">
+            <span th:text="#{registro.activa.hola}">Hola</span> <strong th:text="${usuario.username}">usuario</strong>,
+            <span th:text="#{registro.activa.descripcion}">define la contraseña con la que iniciarás sesión.</span>
+        </p>
+
+        <p th:if="${activaError}" th:text="${activaError}" class="text-danger"></p>
+
+        <input type="hidden" name="username" th:value="${usuario.username}">
+        <input type="hidden" name="clave" th:value="${clave}">
+
+        <div class="mb-3"><label class="form-label text-dark small fw-semibold" th:text="#{registro.campo.correo}">Correo Electrónico</label>
+            <input type="email" th:value="${usuario.correo}" class="form-control rounded-1 border-0 py-2" disabled></div>
+        <div class="mb-3"><label for="passwordActiva" class="form-label text-dark small fw-semibold" th:text="#{registro.campo.password.nueva}">Nueva contraseña</label>
+            <input type="password" id="passwordActiva" name="password" class="form-control rounded-1 border-0 py-2" th:placeholder="#{registro.campo.password.placeholder}" minlength="8" required autocomplete="new-password"></div>
+        <div class="mb-4"><label for="confirmacionActiva" class="form-label text-dark small fw-semibold" th:text="#{registro.campo.password.confirmar}">Confirmar contraseña</label>
+            <input type="password" id="confirmacionActiva" name="confirmacion" class="form-control rounded-1 border-0 py-2" th:placeholder="#{registro.campo.password.confirmar.placeholder}" minlength="8" required autocomplete="new-password"></div>
+        <div class="d-grid"><button type="submit" class="btn btn-auth-submit rounded-1 py-2 fw-semibold" th:text="#{registro.activa.boton}">Activar cuenta</button></div>
+    </form>
+</div>
+
+
+<!-- Fragmento Recordar contraseña -->
+
+<div th:fragment="formRecordar" class="card-auth p-4 rounded-2 shadow-sm">
+    <form th:action="@{/registro/recordarUsuario}" th:object="${usuarioRecordar}" method="post">
+
+        <h4 class="mb-2 fw-semibold text-center" style="color: #2D1A0E;" th:text="#{registro.recordar.titulo}">Recuperar Contraseña</h4>
+        <p class="text-muted small text-center mb-3" th:text="#{registro.recordar.descripcion}">Escribe tu nombre de usuario o tu correo y te enviaremos un enlace para definir una nueva contraseña.</p>
+
+        <p th:if="${recordarError}" th:text="${recordarError}" class="text-danger"></p>
+
+        <div class="mb-3"><label for="usernameRecordar" class="form-label text-dark small fw-semibold" th:text="#{registro.campo.username}">Nombre de usuario</label>
+            <input type="text" id="usernameRecordar" th:field="*{username}" class="form-control rounded-1 border-0 py-2" th:placeholder="#{registro.campo.username}" autocomplete="username"></div>
+        <div class="mb-4"><label for="correoRecordar" class="form-label text-dark small fw-semibold" th:text="#{registro.campo.correo.o}">o Correo Electrónico</label>
+            <input type="email" id="correoRecordar" th:field="*{correo}" class="form-control rounded-1 border-0 py-2" th:placeholder="#{registro.campo.correo}" autocomplete="email"></div>
+        <div class="d-grid"><button type="submit" class="btn btn-auth-submit rounded-1 py-2 fw-semibold" th:text="#{registro.recordar.boton}">Enviar enlace</button></div>
+
+        <p class="text-center small mt-3 mb-0">
+            <a th:href="@{/login}" class="fw-semibold" style="color: #4A2E1B;" th:text="#{registro.recordar.volver}">Volver a iniciar sesión</a></p>
+    </form>
+</div>
+
+
+<!-- Fragmento Salida (mensajes del proceso de registro) -->
+
+<div th:fragment="salida" class="card-auth p-4 rounded-2 shadow-sm text-center">
+    <h4 class="mb-3 fw-semibold" style="color: #2D1A0E;" th:text="${titulo}">Registro</h4>
+    <p class="mb-4" th:text="${mensaje}">Mensaje</p>
+    <div class="d-flex gap-2 justify-content-center">
+        <a th:href="@{/}" class="btn btn-outline-custom rounded-1 px-3" th:text="#{registro.salida.volverInicio}">Volver al inicio</a>
+        <a th:href="@{/login}" class="btn btn-auth-submit rounded-1 px-3 fw-semibold" th:text="#{registro.salida.iniciarSesion}">Iniciar sesión</a>
+    </div>
 </div>
 
 
@@ -23,26 +88,43 @@
 <div th:fragment="formLogin" class="card-auth p-4 rounded-2 shadow-sm">
     <form th:action="@{/login}" method="post">
 
-        <h4 class="mb-3 fw-semibold text-center" style="color: #2D1A0E;">Iniciar Sesión</h4>
+        <h4 class="mb-3 fw-semibold text-center" style="color: #2D1A0E;" th:text="#{login.titulo}">Iniciar Sesión</h4>
+
+        <p th:if="${error}" th:text="${error}" class="text-danger"></p>
+        <p th:if="${mensaje}" th:text="${mensaje}" class="text-success"></p>
 
         <div class="mb-3">
-            <label for="usernameLogin" class="form-label text-dark small fw-semibold">Nombre de usuario</label>
-            <input type="text" id="usernameLogin" name="username" class="form-control rounded-1 border-0 py-2" placeholder="Nombre de usuario" required>
+            <label for="usernameLogin" class="form-label text-dark small fw-semibold" th:text="#{registro.campo.username}">Nombre de usuario</label>
+            <input type="text" id="usernameLogin" name="username" class="form-control rounded-1 border-0 py-2" th:placeholder="#{registro.campo.username}" required>
         </div>
 
-        <div class="mb-4">
-            <label for="contrasenaLogin" class="form-label text-dark small fw-semibold">Contraseña</label>
-            <input type="password" id="contrasenaLogin" name="password" class="form-control rounded-1 border-0 py-2" placeholder="Contraseña" required>
+        <div class="mb-2">
+            <label for="contrasenaLogin" class="form-label text-dark small fw-semibold" th:text="#{registro.campo.password}">Contraseña</label>
+            <input type="password" id="contrasenaLogin" name="password" class="form-control rounded-1 border-0 py-2" th:placeholder="#{registro.campo.password}" required>
+        </div>
+
+        <div class="text-end mb-4">
+            <a th:href="@{/registro/recordar}" class="small" style="color: #4A2E1B;" th:text="#{login.olvidaste}">¿Olvidaste tu contraseña?</a>
         </div>
 
         <div class="d-grid">
-            <button type="submit" class="btn btn-auth-submit rounded-1 py-2 fw-semibold">
+            <button type="submit" class="btn btn-auth-submit rounded-1 py-2 fw-semibold" th:text="#{login.boton}">
                 Entrar
             </button>
         </div>
+
+        <p class="text-center small mt-3 mb-0"><span th:text="#{login.noTienesCuenta}">¿No tienes cuenta?</span>
+            <a th:href="@{/registro/nuevo}" class="fw-semibold" style="color: #4A2E1B;" th:text="#{login.registrate}">Regístrate</a></p>
     </form>
 </div>
 
 
+<!-- Fragmento Acceso denegado -->
 
-
+<div th:fragment="accesoDenegado" class="card-auth p-4 rounded-2 shadow-sm text-center">
+    <h4 class="mb-3 fw-semibold" style="color: #2D1A0E;" th:text="#{acceso.titulo}">Acceso denegado</h4>
+    <p class="mb-4" th:text="#{acceso.mensaje}">No tienes permisos para abrir esta página.</p>
+    <div class="d-flex justify-content-center">
+        <a th:href="@{/}" class="btn btn-auth-submit rounded-1 px-3 fw-semibold" th:text="#{acceso.volver}">Volver al inicio</a>
+    </div>
+</div>

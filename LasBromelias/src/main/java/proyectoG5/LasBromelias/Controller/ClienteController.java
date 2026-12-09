@@ -18,6 +18,6 @@ public class ClienteController {
     @GetMapping("/inicio")
     public String inicio(Principal principal, Model model) {
         model.addAttribute("reservas", reservaService.getReservasPorUsuario(principal.getName()));
-        return "Cliente/inicio";
+        return "Cliente/misReservas";
     }
 }

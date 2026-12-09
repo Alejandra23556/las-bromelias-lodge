@@ -30,17 +30,20 @@
                 <tr>
                     <th class="py-3 px-4">Código</th>
                     <th class="py-3 px-4">Cabaña</th>
+                    <th class="py-3 px-4">Huésped</th>
                     <th class="py-3 px-4">Entrada</th>
                     <th class="py-3 px-4">Salida</th>
                     <th class="py-3 px-4 text-center">Huéspedes</th>
                     <th class="py-3 px-4">Total</th>
                     <th class="py-3 px-4 text-center">Estado</th>
+                    <th class="py-3 px-4 text-center">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="reserva : ${reservas}">
                     <td class="px-4 fw-semibold" style="color: #2D1A0E;" th:text="${reserva.codigo}"></td>
                     <td class="px-4" th:text="${reserva.cabana.nombre}"></td>
+                    <td class="px-4" th:text="${reserva.nombreHuesped}"></td>
                     <td class="px-4 text-muted small" th:text="${reserva.fechaEntrada}"></td>
                     <td class="px-4 text-muted small" th:text="${reserva.fechaSalida}"></td>
                     <td class="px-4 text-center" th:text="${reserva.cantidadHuespedes}"></td>
@@ -48,9 +51,19 @@
                     <td class="px-4 text-center">
 
                         <span class="badge rounded-pill px-3 py-2"
-                              th:text="${reserva.estado}"
-                              th:classappend="${reserva.estado == 'CONFIRMADA' ? 'bg-success text-white' : (reserva.estado == 'PENDIENTE' ? 'bg-warning text-dark' : 'bg-secondary text-white')}">
+                              th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(reserva.estado, '_', ' ')))}"
+                              th:classappend="${reserva.estado == 'CONFIRMADA' ? 'bg-success text-white'
+                                              : (reserva.estado == 'PENDIENTE_PAGO' ? 'bg-warning text-dark'
+                                              : (reserva.estado == 'PAGO_POR_VERIFICAR' ? 'bg-info text-dark'
+                                              : (reserva.estado == 'CANCELADA' ? 'bg-danger text-white' : 'bg-secondary text-white')))}">
                             </span>
+                    </td>
+                    <td class="px-4 text-center">
+                        <a th:href="@{/cliente/reservas/{id}(id=${reserva.id})}"
+                           class="btn btn-sm rounded-2 px-3 text-nowrap"
+                           th:classappend="${reserva.estado == 'PENDIENTE_PAGO' ? 'btn-custom' : 'btn-outline-custom'}">
+                            <span th:text="${reserva.estado == 'PENDIENTE_PAGO'} ? 'Pagar / Ver detalle' : 'Ver detalle'">Ver detalle</span>
+                        </a>
                     </td>
                 </tr>
                 </tbody>

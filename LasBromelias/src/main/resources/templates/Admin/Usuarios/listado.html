@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{General/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{General/fragmentos :: header}"></header>
+
+<section th:replace="~{Admin/Usuarios/fragmentos :: formulario}"></section>
+<section th:replace="~{Admin/Usuarios/fragmentos :: listadoUsuarios}"></section>
+<section th:replace="~{Admin/Usuarios/fragmentos :: modalEliminarUsuario}"></section>
+
+<footer th:replace="~{General/fragmentos :: footer}"></footer>
+
+<script th:src="@{/js/admin-usuarios.js}" defer></script>
+</body>
+</html>

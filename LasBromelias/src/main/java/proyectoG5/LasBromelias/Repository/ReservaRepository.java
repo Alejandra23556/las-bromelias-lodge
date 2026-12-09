@@ -15,4 +15,10 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     boolean existsByCabana_IdAndEstadoInAndFechaEntradaLessThanAndFechaSalidaGreaterThan(Long cabanaId, Collection<String> estados, LocalDate fechaSalida, LocalDate fechaEntrada);
 
     List<Reserva> findByUsuario_UsernameOrderByFechaCreacionDesc(String username);
+
+    //Todas las reservas ordenadas por fecha de entrada (tabla de recepcion)
+    List<Reserva> findAllByOrderByFechaEntradaAsc();
+
+    //Reservas que se cruzan con un rango de fechas: entran antes de "hasta" y salen despues de "desde"
+    List<Reserva> findByFechaEntradaLessThanEqualAndFechaSalidaGreaterThanEqualOrderByFechaEntradaAsc(LocalDate hasta, LocalDate desde);
 }

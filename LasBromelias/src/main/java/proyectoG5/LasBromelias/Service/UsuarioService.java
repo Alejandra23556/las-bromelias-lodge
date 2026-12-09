@@ -26,6 +26,11 @@ public class UsuarioService {
     }
 
     @Transactional(readOnly = true)
+    public List<Rol> getRoles() {
+        return rolRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
     public Optional<Usuario> getUsuario(Long idUsuario) { return usuarioRepository.findById(idUsuario); }
 
     @Transactional(readOnly = true)
@@ -72,6 +77,8 @@ public class UsuarioService {
 
         usuario.setUsername(usuario.getUsername().trim());
         usuario.setCorreo(usuario.getCorreo().trim().toLowerCase());
+        usuario.setTelefono(limpiarOpcional(usuario.getTelefono()));
+        if (usuario.getTelefono() != null && usuario.getTelefono().length() > 20) throw new IllegalArgumentException("El teléfono no puede tener más de 20 caracteres.");
 
         //Validaciones en la creación del usuario
         if (usuario.getId() == null) {
@@ -107,6 +114,53 @@ public class UsuarioService {
 
             return usuarioRepository.save(actual);
         }
+        return usuarioRepository.save(usuario);
+    }
+
+    //Guardar o actualizar desde el panel administrativo y reemplazar los roles elegidos.
+    @Transactional
+    public Usuario saveAdministrado(Usuario usuario, List<Integer> idsRoles) {
+        if (idsRoles == null || idsRoles.isEmpty()) {
+            throw new IllegalArgumentException("Debe asignar al menos un rol.");
+        }
+
+        Usuario guardado = save(usuario);
+        List<Rol> rolesSeleccionados = rolRepository.findAllById(idsRoles);
+        long idsUnicos = idsRoles.stream().distinct().count();
+        if (rolesSeleccionados.size() != idsUnicos) {
+            throw new IllegalArgumentException("Uno o más roles seleccionados no existen.");
+        }
+
+        guardado.getRoles().clear();
+        guardado.getRoles().addAll(rolesSeleccionados);
+        return usuarioRepository.save(guardado);
+    }
+
+    //Registro público: crea el usuario inactivo con una clave temporal hasta que active su cuenta por correo.
+    @Transactional
+    public Usuario registrarPendiente(Usuario usuario, String claveTemporal) {
+        usuario.setId(null);
+        usuario.setPassword(claveTemporal);
+        Usuario guardado = save(usuario);
+        guardado.setActivo(false);
+        return usuarioRepository.save(guardado);
+    }
+
+    //Busca un usuario pendiente de activación validando la clave temporal enviada por correo.
+    @Transactional(readOnly = true)
+    public Optional<Usuario> getUsuarioPorUsernameYClave(String username, String clave) {
+        if (username == null || username.isBlank() || clave == null || clave.isBlank()) return Optional.empty();
+        return usuarioRepository.findByUsername(username.trim())
+                .filter(u -> !Boolean.TRUE.equals(u.getActivo()))
+                .filter(u -> passwordEncoder.matches(clave, u.getPassword()));
+    }
+
+    //Asigna una nueva contraseña (o clave temporal) y el estado de la cuenta.
+    @Transactional
+    public Usuario cambiarPassword(Usuario usuario, String nuevaPassword, boolean activo) {
+        if (nuevaPassword == null || nuevaPassword.isBlank()) throw new IllegalArgumentException("La contraseña es obligatoria.");
+        usuario.setPassword(passwordEncoder.encode(nuevaPassword));
+        usuario.setActivo(activo);
         return usuarioRepository.save(usuario);
     }
 

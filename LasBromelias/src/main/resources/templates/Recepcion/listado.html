@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{General/fragmentos :: head}"></head>
 <body>
+<header th:replace="~{General/fragmentos :: header}"></header>
 
+<section th:replace="~{Recepcion/fragmentos :: listadoReservas}"></section>
+<section th:replace="~{Recepcion/fragmentos :: modalReservaManual}"></section>
+<section th:replace="~{Recepcion/fragmentos :: modalVerificarPago}"></section>
+<section th:replace="~{Recepcion/fragmentos :: modalPagoMostrador}"></section>
+<section th:replace="~{Recepcion/fragmentos :: modalAccionReserva}"></section>
+
+<footer th:replace="~{General/fragmentos :: footer}"></footer>
+
+<script th:src="@{/js/recepcion.js}" defer></script>
 </body>
 </html>

@@ -1,14 +1,18 @@
 package proyectoG5.LasBromelias.Controller;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import proyectoG5.LasBromelias.Domain.Usuario;
 import proyectoG5.LasBromelias.Service.UsuarioService;
 
@@ -20,47 +24,42 @@ public class UsuarioController {
     private final UsuarioService usuarioService;
 
     @GetMapping
-    public String listar(@RequestParam(defaultValue = "true") boolean activo, Model model) {
-        model.addAttribute("usuarios", usuarioService.getUsuarios(activo));
+    public String listar(@RequestParam(defaultValue = "false") boolean activo, Model model) {
+        List<Usuario> usuarios = usuarioService.getUsuarios(activo);
+        Map<Long, String> rolesPorUsuario = new HashMap<>();
+        for (Usuario usuario : usuarios) {
+            rolesPorUsuario.put(usuario.getId(), usuario.getRoles().stream()
+                    .map(rol -> rol.getIdRol().toString())
+                    .collect(Collectors.joining(",")));
+        }
+        model.addAttribute("usuarios", usuarios);
+        model.addAttribute("rolesDisponibles", usuarioService.getRoles());
+        model.addAttribute("rolesPorUsuario", rolesPorUsuario);
         model.addAttribute("activo", activo);
-        return "Admin/usuarios";
-    }
-
-    @GetMapping("/nuevo")
-    public String nuevo(Model model) {
-        model.addAttribute("usuario", new Usuario());
-        return "Admin/usuario_formulario";
-    }
-
-    @GetMapping("/editar/{id}")
-    public String editar(@PathVariable Long id, Model model) {
-        Usuario usuario = usuarioService.getUsuario(id)
-                .orElseThrow(() -> new IllegalArgumentException("El usuario no existe."));
-        model.addAttribute("usuario", usuario);
-        return "Admin/usuario_formulario";
+        return "Admin/Usuarios/listado";
     }
 
     @PostMapping("/guardar")
-    public String guardar(@ModelAttribute Usuario usuario, Model model) {
+    public String guardar(@ModelAttribute Usuario usuario,
+                          @RequestParam(name = "rolesIds", required = false) List<Integer> rolesIds,
+                          RedirectAttributes redirectAttributes) {
         try {
-            usuarioService.save(usuario);
+            usuarioService.saveAdministrado(usuario, rolesIds);
             return "redirect:/admin/usuarios?guardado";
         } catch (IllegalArgumentException e) {
-            model.addAttribute("usuario", usuario);
-            model.addAttribute("errorUsuario", e.getMessage());
-            return "Admin/usuario_formulario";
+            redirectAttributes.addFlashAttribute("errorUsuario", e.getMessage());
+            return "redirect:/admin/usuarios";
         }
     }
 
-    @PostMapping("/eliminar/{id}")
-    public String desactivar(@PathVariable Long id) {
-        usuarioService.delete(id);
-        return "redirect:/admin/usuarios?desactivado";
-    }
-
-    @PostMapping("/rol")
-    public String asignarRol(@RequestParam String username, @RequestParam String rol) {
-        usuarioService.asignarRolPorUsername(username, rol);
-        return "redirect:/admin/usuarios?rolActualizado";
+    @PostMapping("/eliminar")
+    public String desactivar(@RequestParam Long id, RedirectAttributes redirectAttributes) {
+        try {
+            usuarioService.delete(id);
+            return "redirect:/admin/usuarios?desactivado";
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("errorUsuario", e.getMessage());
+            return "redirect:/admin/usuarios";
+        }
     }
 }

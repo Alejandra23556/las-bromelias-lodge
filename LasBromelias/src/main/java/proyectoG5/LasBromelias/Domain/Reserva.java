@@ -32,6 +32,9 @@ public class Reserva implements Serializable {
     @JoinColumn(name = "cabana_id", nullable = false)
     private Cabaña cabana;
 
+    @Column(name = "nombre_huesped", nullable = false, length = 100)
+    private String nombreHuesped;
+
     @Column(name = "fecha_entrada", nullable = false)
     private LocalDate fechaEntrada;
 

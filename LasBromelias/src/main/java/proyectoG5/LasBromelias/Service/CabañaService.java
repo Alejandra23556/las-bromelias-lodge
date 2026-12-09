@@ -2,6 +2,7 @@ package proyectoG5.LasBromelias.Service;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -26,7 +27,19 @@ public class CabañaService {
         return cabanaRepository.findByEstadoIgnoreCase("ACTIVA");
     }
 
-    //Guardar una nueva cabaña con imagenes .jpg
+    //Obtener todas las cabañas para el panel administrativo.
+    @Transactional(readOnly = true)
+    public List<Cabaña> getCabanas() {
+        return cabanaRepository.findAll();
+    }
+
+    //Obtener una cabaña para cargar sus datos en el formulario de edición.
+    @Transactional(readOnly = true)
+    public Optional<Cabaña> getCabana(Long idCabana) {
+        return cabanaRepository.findById(idCabana);
+    }
+
+    //Guardar una nueva cabaña con imagenes.jpg o actualizar la cabaña
     @Transactional
     public Cabaña save(Cabaña cabana, MultipartFile imagenFile) {
         if (cabana == null) {

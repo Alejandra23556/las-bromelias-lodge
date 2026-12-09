@@ -291,3 +291,667 @@ body {
     padding-right: 0;
     padding-left: 0;
 }
+
+/* Paneles de administración */
+.admin-page {
+    min-height: calc(100vh - 190px);
+}
+
+.admin-heading h1 {
+    color: var(--color-cafe-oscuro);
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    font-weight: 750;
+}
+
+.admin-heading p,
+.admin-table-heading p {
+    color: #746556;
+}
+
+.admin-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    color: #84694f;
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+}
+
+.admin-primary-action {
+    padding: 0.7rem 1.1rem;
+    border-radius: 0.65rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.admin-dropdown {
+    min-width: 230px;
+    padding: 0.45rem;
+    border-color: #e6dccd;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.65rem 1.5rem rgba(45, 26, 14, 0.14);
+}
+
+.admin-dropdown .dropdown-item {
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--color-cafe-oscuro);
+}
+
+.admin-dropdown .dropdown-item:hover,
+.admin-dropdown .dropdown-item:focus {
+    background-color: #f3eee5;
+    color: var(--color-cafe-oscuro);
+}
+
+.admin-summary {
+    display: inline-flex;
+    min-width: 220px;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.3rem;
+    border: 1px solid #e9dfd1;
+    border-radius: 0.9rem;
+    background: linear-gradient(135deg, #fff 0%, #f4eee4 100%);
+    box-shadow: 0 0.25rem 0.9rem rgba(45, 26, 14, 0.05);
+}
+
+.admin-summary-icon {
+    display: grid;
+    width: 2.7rem;
+    height: 2.7rem;
+    place-items: center;
+    border-radius: 0.8rem;
+    background-color: #e8dece;
+    color: var(--color-cafe-oscuro);
+    font-size: 1.3rem;
+}
+
+.admin-summary span,
+.admin-summary strong {
+    display: block;
+}
+
+.admin-summary span {
+    color: #756858;
+    font-size: 0.8rem;
+}
+
+.admin-summary strong {
+    color: var(--color-cafe-oscuro);
+    font-size: 1.25rem;
+}
+
+/* Tablas: mismo estilo visual que la tabla de "Mis Reservas"
+   (card blanca redondeada, encabezado blanco en negrita, filas con línea suave
+   y estados como píldoras sólidas). */
+.admin-table-card {
+    overflow: hidden;
+    border: 0;
+    border-radius: 1rem;
+    background-color: #fff;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.admin-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #ece5db;
+}
+
+.admin-table-heading h2 {
+    margin-bottom: 0.25rem;
+    color: var(--color-cafe-oscuro);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.admin-table-heading p {
+    font-size: 0.88rem;
+}
+
+.admin-count {
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    background-color: #f3eee5;
+    color: #64482f;
+    font-size: 0.8rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.admin-table {
+    --bs-table-bg: #fff;
+    --bs-table-hover-bg: rgba(0, 0, 0, 0.075);
+    color: #212529;
+}
+
+.admin-table thead th {
+    padding: 1rem 1.5rem;
+    background-color: #fff;
+    color: #212529;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-table tbody td {
+    padding: 0.75rem 1.5rem;
+    border-color: #dee2e6;
+    font-size: 1rem;
+}
+
+.admin-table tbody tr:hover > td {
+    box-shadow: inset 0 0 0 9999px var(--bs-table-hover-bg);
+}
+
+.admin-thumbnail {
+    width: 4.1rem;
+    height: 3.2rem;
+    flex: 0 0 auto;
+    border-radius: 0.65rem;
+    object-fit: cover;
+}
+
+.admin-thumbnail-placeholder,
+.admin-avatar {
+    display: grid;
+    place-items: center;
+    background-color: #f0e9df;
+    color: #795e42;
+    font-size: 1.25rem;
+}
+
+.admin-record-primary strong,
+.admin-record-primary span {
+    display: block;
+}
+
+.admin-record-primary strong {
+    color: var(--color-cafe-oscuro);
+    font-weight: 600;
+}
+
+.admin-record-primary span {
+    max-width: 230px;
+    overflow: hidden;
+    color: #86796d;
+    font-size: 0.78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-capacity,
+.admin-price {
+    color: #212529;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Igual que los badges "rounded-pill px-3 py-2" de Mis Reservas */
+.admin-status {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-status-dot {
+    display: none;
+}
+
+.admin-status.is-active {
+    background-color: #198754;
+    color: #fff;
+}
+
+.admin-status.is-inactive {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.btn-admin-edit {
+    border: 1px solid #c8a85f;
+    background-color: #fbf4df;
+    color: #72591f;
+}
+
+.btn-admin-edit:hover {
+    border-color: #ad8c41;
+    background-color: #f2e5bd;
+    color: #574316;
+}
+
+.btn-admin-delete {
+    border: 1px solid #a65d4c;
+    background-color: #a65d4c;
+    color: #fff;
+}
+
+.btn-admin-delete:hover {
+    border-color: #874738;
+    background-color: #874738;
+    color: #fff;
+}
+
+.admin-alert-success {
+    border-color: #d6e9d9;
+    background-color: #edf6ee;
+    color: #32633c;
+}
+
+.admin-empty-state {
+    padding: 3.5rem 1rem;
+    color: #796e62;
+    text-align: center;
+}
+
+.admin-empty-state > i {
+    color: #a99374;
+    font-size: 2.4rem;
+}
+
+.admin-empty-state h3 {
+    margin-top: 0.8rem;
+    color: var(--color-cafe-oscuro);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.admin-empty-state p {
+    margin-bottom: 0;
+}
+
+.admin-modal {
+    overflow: hidden;
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 3rem rgba(31, 22, 14, 0.2);
+}
+
+/* El <form> envuelve header, body y footer: debe ser columna flexible para que
+   en modales "scrollable" solo haga scroll el body y el footer siempre se vea. */
+.admin-modal > form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.admin-modal > form .modal-header,
+.admin-modal > form .modal-footer {
+    flex-shrink: 0;
+}
+
+.admin-modal > form .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.admin-modal-header {
+    align-items: flex-start;
+    border-bottom: 1px solid #e9dfd2;
+    background-color: #f3eee5;
+}
+
+.admin-modal-header .modal-title {
+    color: var(--color-cafe-oscuro);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.admin-modal-header-warning {
+    align-items: center;
+    background-color: #f8edce;
+}
+
+.admin-modal-footer {
+    border-top: 1px solid #eee7dd;
+}
+
+.admin-modal .form-label,
+.admin-modal legend {
+    color: #4f3a28;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.admin-modal .form-control:focus,
+.admin-modal .form-select:focus {
+    border-color: #9a7955;
+    box-shadow: 0 0 0 0.2rem rgba(77, 56, 37, 0.13);
+}
+
+.admin-image-preview {
+    display: block;
+    max-width: 100%;
+    max-height: 220px;
+    border: 1px solid #e8dfd4;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+.admin-avatar {
+    width: 2.8rem;
+    height: 2.8rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+}
+
+.admin-role-list,
+.admin-role-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.admin-role-badge {
+    padding: 0.28rem 0.55rem;
+    border: 1px solid #e4d8c6;
+    border-radius: 999px;
+    background-color: #f7f2e9;
+    color: #644a30;
+    font-size: 0.73rem;
+    font-weight: 650;
+}
+
+.admin-role-option {
+    display: flex;
+    min-width: 145px;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #e5dccf;
+    border-radius: 0.7rem;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.admin-role-option:has(input:checked) {
+    border-color: #92734f;
+    background-color: #f5efe5;
+}
+
+.admin-role-option input {
+    margin-top: 0.2rem;
+}
+
+.admin-role-option strong,
+.admin-role-option small {
+    display: block;
+}
+
+.admin-role-option strong {
+    color: #503a27;
+    font-size: 0.84rem;
+}
+
+.admin-role-option small {
+    color: #817468;
+    font-size: 0.72rem;
+}
+
+.admin-users-heading .btn-group {
+    flex: 0 0 auto;
+    padding: 0.2rem;
+    border-radius: 0.65rem;
+    background-color: #f3eee5;
+}
+
+.admin-users-heading .btn {
+    border: 0;
+    color: #674d33;
+}
+
+.admin-users-heading .btn.is-selected {
+    border-radius: 0.5rem;
+    background-color: #fff;
+    box-shadow: 0 1px 4px rgba(45, 26, 14, 0.12);
+}
+
+@media (max-width: 767.98px) {
+    .admin-page {
+        padding-top: 2rem !important;
+    }
+
+    .admin-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .admin-table thead th,
+    .admin-table tbody td {
+        padding-right: 0.7rem;
+        padding-left: 0.7rem;
+    }
+
+    .admin-role-option {
+        min-width: 125px;
+    }
+}
+
+
+/* ===================== Detalle de reserva ===================== */
+
+.detalle-reserva {
+    max-width: 720px;
+    color: #4A2E1B;
+}
+
+.detalle-titulo {
+    color: #5C3A21;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.detalle-codigo {
+    color: #5C3A21;
+    font-size: 1.15rem;
+}
+
+.detalle-card {
+    background-color: #ECE6DA;
+    border-radius: 12px;
+    color: #4A2E1B;
+}
+
+.detalle-card h4 {
+    color: #5C3A21;
+    font-weight: 700;
+}
+
+.detalle-card hr {
+    border-color: #8C7B6B;
+    opacity: 0.6;
+}
+
+.detalle-total-label {
+    color: #8C7B6B;
+    font-weight: 700;
+    font-size: 1.35rem;
+}
+
+.detalle-total-monto {
+    color: #5C3A21;
+    font-weight: 700;
+    font-size: 1.35rem;
+}
+
+.detalle-subtitulo {
+    color: #5C3A21;
+    font-weight: 700;
+}
+
+/* Casillas cuadradas café (como el prototipo) */
+.detalle-servicio .form-check-input {
+    border: 2px solid #5C3A21;
+    border-radius: 2px;
+}
+
+.detalle-servicio .form-check-input:checked {
+    background-color: #5C3A21;
+    border-color: #5C3A21;
+}
+
+.detalle-servicio .form-check-input:focus,
+.input-pago:focus {
+    border-color: #5C3A21;
+    box-shadow: 0 0 0 0.2rem rgba(92, 58, 33, 0.2);
+}
+
+.detalle-servicio-cantidad {
+    width: 80px;
+}
+
+/* ===================== Modal Detalle de Pago ===================== */
+
+.modal-pago .modal-content {
+    border: none;
+    border-radius: 12px;
+}
+
+.modal-pago h3,
+.modal-pago h5 {
+    color: #5C3A21;
+    font-weight: 700;
+}
+
+.btn-metodo-pago {
+    min-width: 130px;
+    background-color: #D9CDB8;
+    color: #4A2E1B;
+    font-weight: 600;
+    border: 2px solid #D9CDB8;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-metodo-pago:hover {
+    border-color: #5C3A21;
+}
+
+#metodoSinpe:checked ~ div label[for="metodoSinpe"],
+#metodoEfectivo:checked ~ div label[for="metodoEfectivo"] {
+    background-color: #5C3A21;
+    border-color: #5C3A21;
+    color: #ffffff;
+}
+
+/* Solo se muestran los datos del metodo elegido */
+.datos-pago {
+    display: none;
+}
+
+#metodoSinpe:checked ~ .datos-sinpe,
+#metodoEfectivo:checked ~ .datos-efectivo {
+    display: block;
+}
+
+.input-pago {
+    border: 1px solid #8C7B6B;
+    border-radius: 4px;
+    color: #4A2E1B;
+}
+
+.btn-realizar-pago {
+    background-color: #5C3A21;
+    color: #ffffff;
+    font-weight: 700;
+    border: none;
+    border-radius: 4px;
+}
+
+.btn-realizar-pago:hover {
+    background-color: #3e2413;
+    color: #ffffff;
+}
+
+
+/* ===================== Selector de idioma ===================== */
+
+.idioma-dropdown {
+    min-width: 150px;
+}
+
+.idioma-dropdown .dropdown-item.active,
+.idioma-dropdown .dropdown-item:active {
+    background-color: var(--color-beige);
+    color: var(--color-cafe-oscuro);
+}
+
+
+/* ===================== Recepcion ===================== */
+
+/* Estados de reserva con el mismo estilo de pildora de admin-status */
+.admin-status.is-pendiente {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.admin-status.is-verificar {
+    background-color: #0dcaf0;
+    color: #212529;
+}
+
+.admin-status.is-en-curso {
+    background-color: var(--color-cafe-oscuro);
+    color: #fff;
+}
+
+.admin-status.is-vencida {
+    background-color: #a65d4c;
+    color: #fff;
+}
+
+.admin-status.is-cancelada {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+/* Barra del filtro por fechas, debajo del encabezado de la tabla */
+.recepcion-fechas {
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid #ece5db;
+    background-color: #fcfaf6;
+}
+
+.recepcion-fechas .form-label {
+    color: #674d33;
+    font-weight: 650;
+}
+
+/* Datos de la reserva dentro de los modales */
+.recepcion-datos dt {
+    color: #756858;
+    font-weight: 600;
+}
+
+.recepcion-datos dd {
+    color: var(--color-cafe-oscuro);
+}
+
+/* La tabla de recepcion tiene mas columnas: menos relleno lateral para que quepan las acciones */
+.recepcion-table thead th,
+.recepcion-table tbody td {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+}
+
+.recepcion-table thead th:first-child,
+.recepcion-table tbody td:first-child {
+    padding-left: 1.5rem;
+}
+
+.recepcion-table tbody td:last-child {
+    padding-right: 1.5rem;
+}
