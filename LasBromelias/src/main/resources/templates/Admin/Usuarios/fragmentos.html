@@ -2,57 +2,57 @@
 
 <!-- Fragmento de formulario de crear/editar usuario-->
 
-<section th:fragment="formulario" class="modal fade" id="usuarioModal" tabindex="-1" aria-labelledby="usuarioModalTitle" aria-hidden="true">
+<section th:fragment="formulario" class="modal fade" id="usuarioModal" tabindex="-1" th:data-titulo-crear="#{admin.usuarios.agregar}" th:data-titulo-editar="#{admin.usuarios.editar}" th:data-password-crear="#{admin.usuarios.password.crear}" th:data-password-editar="#{admin.usuarios.password.editar}" aria-labelledby="usuarioModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content admin-modal">
             <form id="usuarioForm" th:action="@{/admin/usuarios/guardar}" method="post">
                 <div class="modal-header admin-modal-header">
-                    <div><h2 class="modal-title" id="usuarioModalTitle">Agregar usuario</h2></div>
+                    <div><h2 class="modal-title" id="usuarioModalTitle" th:text="#{admin.usuarios.agregar}">Agregar usuario</h2></div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body p-4">
                     <input type="hidden" id="usuarioId" name="id">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label for="usuarioUsername" class="form-label">Nombre de usuario</label>
+                            <label for="usuarioUsername" class="form-label" th:text="#{registro.campo.username}">Nombre de usuario</label>
                             <input id="usuarioUsername" name="username" type="text" class="form-control" maxlength="100" required>
                         </div>
                         <div class="col-md-6">
-                            <label for="usuarioCorreo" class="form-label">Correo electrónico</label>
+                            <label for="usuarioCorreo" class="form-label" th:text="#{registro.campo.correo}">Correo electrónico</label>
                             <input id="usuarioCorreo" name="correo" type="email" class="form-control" maxlength="150" required>
                         </div>
                         <div class="col-md-6">
-                            <label for="usuarioTelefono" class="form-label">Teléfono</label>
+                            <label for="usuarioTelefono" class="form-label" th:text="#{footer.telefono}">Teléfono</label>
                             <input id="usuarioTelefono" name="telefono" type="tel" class="form-control" maxlength="20">
                         </div>
                         <div class="col-md-6">
-                            <label for="usuarioPassword" class="form-label">Contraseña</label>
+                            <label for="usuarioPassword" class="form-label" th:text="#{registro.campo.password}">Contraseña</label>
                             <input id="usuarioPassword" name="password" type="password" class="form-control" minlength="8" autocomplete="new-password">
                         </div>
                         <div class="col-12" id="usuarioEstadoWrap">
                             <input type="hidden" name="_activo" value="on">
                             <div class="form-check form-switch">
                                 <input id="usuarioActivo" name="activo" value="true" type="checkbox" class="form-check-input">
-                                <label for="usuarioActivo" class="form-check-label">Cuenta activa</label>
+                                <label for="usuarioActivo" class="form-check-label" th:text="#{admin.usuarios.cuentaActiva}">Cuenta activa</label>
                             </div>
                         </div>
                         <div class="col-12">
                             <fieldset>
-                                <legend class="form-label mb-2">Roles de la cuenta</legend>
+                                <legend class="form-label mb-2" th:text="#{admin.usuarios.roles}">Roles de la cuenta</legend>
                                 <div class="admin-role-options">
                                     <label th:each="rol : ${rolesDisponibles}" class="admin-role-option">
                                         <input class="form-check-input rol-checkbox" type="checkbox" name="rolesIds" th:value="${rol.idRol}" th:attr="data-role-name=${rol.rol}">
-                                        <span><strong th:text="${rol.rol}">USER</strong><small th:text="${rol.rol == 'ADMIN' ? 'Acceso a la administración' : (rol.rol == 'RECEPCION' ? 'Gestión de recepción' : 'Acceso de cliente')}">Permisos</small></span>
+                                        <span><strong th:text="${rol.rol}">USER</strong><small th:text="${rol.rol == 'ADMIN'} ? #{admin.usuarios.rol.admin} : (${rol.rol == 'RECEPCION'} ? #{admin.usuarios.rol.recepcion} : #{admin.usuarios.rol.cliente})">Permisos</small></span>
                                     </label>
                                 </div>
-                                <div class="invalid-feedback d-block d-none" id="rolesError">Selecciona al menos un rol.</div>
+                                <div class="invalid-feedback d-block d-none" id="rolesError" th:text="#{admin.usuarios.rolesError}">Selecciona al menos un rol.</div>
                             </fieldset>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer admin-modal-footer">
-                    <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-custom">Guardar usuario</button>
+                    <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal" th:text="#{comun.cancelar}">Cancelar</button>
+                    <button type="submit" class="btn btn-custom" th:text="#{admin.usuarios.guardar}">Guardar usuario</button>
                 </div>
             </form>
         </div>
@@ -64,52 +64,52 @@
 <section th:fragment="listadoUsuarios" class="admin-page container py-5">
     <div class="admin-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <h1 class="mb-0">Administrar usuarios</h1>
+            <h1 class="mb-0" th:text="#{menu.admin.usuarios}">Administrar usuarios</h1>
         </div>
         <button type="button" class="btn btn-custom admin-primary-action" data-bs-toggle="modal" data-bs-target="#usuarioModal" data-mode="crear">
-            Agregar usuario
+            <span th:text="#{admin.usuarios.agregar}">Agregar usuario</span>
         </button>
     </div>
 
-    <div th:if="${param.guardado}" class="alert admin-alert-success" role="status">El usuario se guardó correctamente.</div>
-    <div th:if="${param.desactivado}" class="alert admin-alert-success" role="status">La cuenta se desactivó correctamente.</div>
+    <div th:if="${param.guardado}" class="alert admin-alert-success" role="status" th:text="#{admin.usuarios.guardado}">El usuario se guardó correctamente.</div>
+    <div th:if="${param.desactivado}" class="alert admin-alert-success" role="status" th:text="#{admin.usuarios.desactivado}">La cuenta se desactivó correctamente.</div>
     <div th:if="${errorUsuario}" class="alert alert-danger" role="alert" th:text="${errorUsuario}"></div>
 
     <div class="admin-summary mb-4">
-        <div><span th:text="${activo ? 'Usuarios activos' : 'Usuarios registrados'}">Usuarios registrados</span><strong th:text="${#lists.size(usuarios)}">0</strong></div>
+        <div><span th:text="${activo} ? #{admin.usuarios.activos} : #{admin.usuarios.registrados}">Usuarios registrados</span><strong th:text="${#lists.size(usuarios)}">0</strong></div>
     </div>
 
     <div class="admin-table-card">
         <div class="admin-table-heading admin-users-heading">
             <div>
-                <h2>Usuarios Registrados</h2>
+                <h2 th:text="#{admin.usuarios.titulo}">Usuarios Registrados</h2>
             </div>
             <div class="btn-group btn-group-sm" role="group" aria-label="Filtrar usuarios">
-                <a class="btn" th:classappend="${!activo ? 'is-selected' : ''}" th:href="@{/admin/usuarios}">Todos</a>
-                <a class="btn" th:classappend="${activo ? 'is-selected' : ''}" th:href="@{/admin/usuarios(activo=true)}">Activos</a>
+                <a class="btn" th:classappend="${!activo ? 'is-selected' : ''}" th:href="@{/admin/usuarios}" th:text="#{admin.usuarios.todos}">Todos</a>
+                <a class="btn" th:classappend="${activo ? 'is-selected' : ''}" th:href="@{/admin/usuarios(activo=true)}" th:text="#{admin.usuarios.filtroActivos}">Activos</a>
             </div>
         </div>
 
         <div th:if="${#lists.isEmpty(usuarios)}" class="admin-empty-state">
-                        <h3>No hay usuarios para mostrar</h3>
+                        <h3 th:text="#{admin.usuarios.vacio}">No hay usuarios para mostrar</h3>
         </div>
 
         <div th:if="${not #lists.isEmpty(usuarios)}" class="table-responsive">
             <table class="table admin-table align-middle mb-0">
                 <thead>
                 <tr>
-                    <th scope="col">Usuario</th>
-                    <th scope="col">Correo</th>
-                    <th scope="col">Teléfono</th>
+                    <th scope="col" th:text="#{admin.usuarios.usuario}">Usuario</th>
+                    <th scope="col" th:text="#{admin.usuarios.correo}">Correo</th>
+                    <th scope="col" th:text="#{footer.telefono}">Teléfono</th>
                     <th scope="col">Roles</th>
-                    <th scope="col">Estado</th>
-                    <th scope="col" class="text-end">Acciones</th>
+                    <th scope="col" th:text="#{comun.estado}">Estado</th>
+                    <th scope="col" class="text-end" th:text="#{comun.acciones}">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="usuario : ${usuarios}">
                     <td>
-                        <div class="admin-record-primary"><strong th:text="${usuario.username}">usuario</strong><span>Cuenta #<span th:text="${usuario.id}">0</span></span></div>
+                        <div class="admin-record-primary"><strong th:text="${usuario.username}">usuario</strong><span><span th:text="#{admin.usuarios.cuenta}">Cuenta</span> #<span th:text="${usuario.id}">0</span></span></div>
                     </td>
                     <td th:text="${usuario.correo}">correo</td>
                     <td th:text="${usuario.telefono != null and !#strings.isEmpty(usuario.telefono) ? usuario.telefono : '—'}">—</td>
@@ -120,17 +120,17 @@
                     </td>
                     <td>
                         <span class="admin-status" th:classappend="${usuario.activo ? 'is-active' : 'is-inactive'}">
-                            <span class="admin-status-dot"></span><span th:text="${usuario.activo} ? 'Activo' : 'Inactivo'">Activo</span>
+                            <span class="admin-status-dot"></span><span th:text="${usuario.activo} ? #{admin.usuarios.activo} : #{admin.usuarios.inactivo}">Activo</span>
                         </span>
                     </td>
                     <td class="text-end text-nowrap">
                         <button type="button" class="btn btn-sm btn-admin-edit me-1" data-bs-toggle="modal" data-bs-target="#usuarioModal" data-mode="editar"
                                 th:attr="data-id=${usuario.id},data-username=${usuario.username},data-correo=${usuario.correo},data-telefono=${usuario.telefono},data-activo=${usuario.activo},data-roles-ids=${rolesPorUsuario[usuario.id]}">
-                            Editar
+                            <span th:text="#{comun.editar}">Editar</span>
                         </button>
                         <button th:if="${usuario.activo}" type="button" class="btn btn-sm btn-admin-delete" data-bs-toggle="modal" data-bs-target="#eliminarUsuarioModal"
                                 th:attr="data-id=${usuario.id},data-username=${usuario.username}">
-                            Desactivar
+                            <span th:text="#{admin.usuarios.desactivar}">Desactivar</span>
                         </button>
                     </td>
                 </tr>
@@ -147,17 +147,17 @@
         <div class="modal-content admin-modal">
             <form th:action="@{/admin/usuarios/eliminar}" method="post">
                 <div class="modal-header admin-modal-header admin-modal-header-warning">
-                    <h2 class="modal-title fs-5" id="eliminarUsuarioTitle">Desactivar cuenta</h2>
+                    <h2 class="modal-title fs-5" id="eliminarUsuarioTitle" th:text="#{admin.usuarios.desactivarCuenta}">Desactivar cuenta</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
                     <input type="hidden" id="usuarioEliminarId" name="id">
-                    <p>¿Deseas desactivar la cuenta de <strong id="usuarioEliminarNombre"></strong>?</p>
-                    <p class="small text-muted mb-0">La cuenta dejará de poder iniciar sesión. Sus reservas se conservarán.</p>
+                    <p><span th:text="#{admin.usuarios.desactivar.pregunta}">¿Deseas desactivar la cuenta de</span> <strong id="usuarioEliminarNombre"></strong>?</p>
+                    <p class="small text-muted mb-0" th:text="#{admin.usuarios.desactivar.nota}">La cuenta dejará de poder iniciar sesión. Sus reservas se conservarán.</p>
                 </div>
                 <div class="modal-footer admin-modal-footer">
-                    <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-admin-delete">Desactivar</button>
+                    <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal" th:text="#{comun.cancelar}">Cancelar</button>
+                    <button type="submit" class="btn btn-admin-delete" th:text="#{admin.usuarios.desactivar}">Desactivar</button>
                 </div>
             </form>
         </div>

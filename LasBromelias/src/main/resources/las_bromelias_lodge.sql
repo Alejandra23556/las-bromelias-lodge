@@ -17,14 +17,14 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 USE las_bromelias_lodge;
 
 CREATE TABLE IF NOT EXISTS usuario (
-  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  id_usuario BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   username VARCHAR(100) NOT NULL,
   correo VARCHAR(150) NOT NULL,
   password VARCHAR(255) NOT NULL COMMENT 'Hash BCrypt; nunca almacenar texto plano',
   telefono VARCHAR(20) NULL,
   activo BOOLEAN NOT NULL DEFAULT TRUE,
   fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
+  PRIMARY KEY (id_usuario),
   UNIQUE KEY uk_usuario_correo (correo),
   UNIQUE KEY uk_usuario_username (username)
 ) ENGINE=InnoDB;
@@ -39,8 +39,10 @@ CREATE TABLE IF NOT EXISTS rol (
 CREATE TABLE IF NOT EXISTS usuario_rol (
   id_usuario BIGINT UNSIGNED NOT NULL,
   id_rol INT NOT NULL,
+  fecha_creacion TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  fecha_modificacion TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id_usuario, id_rol),
-  CONSTRAINT fk_usuario_rol_usuario FOREIGN KEY (id_usuario) REFERENCES usuario (id),
+  CONSTRAINT fk_usuario_rol_usuario FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario),
   CONSTRAINT fk_usuario_rol_rol FOREIGN KEY (id_rol) REFERENCES rol (id_rol)
 ) ENGINE=InnoDB;
 
@@ -50,6 +52,7 @@ CREATE TABLE IF NOT EXISTS ruta (
   requiere_rol BOOLEAN NOT NULL DEFAULT FALSE,
   id_rol INT NULL,
   PRIMARY KEY (id_ruta),
+  UNIQUE KEY uk_ruta_patron (ruta),
   CONSTRAINT fk_ruta_rol FOREIGN KEY (id_rol) REFERENCES rol (id_rol)
 ) ENGINE=InnoDB;
 
@@ -103,7 +106,7 @@ CREATE TABLE IF NOT EXISTS reserva (
   UNIQUE KEY uk_reserva_codigo (codigo),
   KEY ix_reserva_cabana_fechas_estado (cabana_id, fecha_entrada, fecha_salida, estado),
   KEY ix_reserva_usuario_fecha (usuario_id, fecha_creacion),
-  CONSTRAINT fk_reserva_usuario FOREIGN KEY (usuario_id) REFERENCES usuario (id),
+  CONSTRAINT fk_reserva_usuario FOREIGN KEY (usuario_id) REFERENCES usuario (id_usuario),
   CONSTRAINT fk_reserva_cabana FOREIGN KEY (cabana_id) REFERENCES cabana (id),
   CONSTRAINT chk_reserva_fechas CHECK (fecha_salida > fecha_entrada),
   CONSTRAINT chk_reserva_huespedes CHECK (cantidad_huespedes > 0),
@@ -139,7 +142,7 @@ CREATE TABLE IF NOT EXISTS pago (
   PRIMARY KEY (id),
   KEY ix_pago_reserva_estado (reserva_id, estado),
   CONSTRAINT fk_pago_reserva FOREIGN KEY (reserva_id) REFERENCES reserva (id),
-  CONSTRAINT fk_pago_registrado_por FOREIGN KEY (registrado_por) REFERENCES usuario (id),
+  CONSTRAINT fk_pago_registrado_por FOREIGN KEY (registrado_por) REFERENCES usuario (id_usuario),
   CONSTRAINT chk_pago_moneda CHECK (moneda IN ('CRC', 'USD')),
   CONSTRAINT chk_pago_monto CHECK (monto > 0)
 ) ENGINE=InnoDB;
@@ -165,7 +168,7 @@ CREATE TABLE IF NOT EXISTS bitacora_reserva (
   PRIMARY KEY (id),
   KEY ix_bitacora_reserva_fecha (reserva_id, fecha_hora),
   CONSTRAINT fk_bitacora_reserva FOREIGN KEY (reserva_id) REFERENCES reserva (id),
-  CONSTRAINT fk_bitacora_usuario FOREIGN KEY (usuario_id) REFERENCES usuario (id)
+  CONSTRAINT fk_bitacora_usuario FOREIGN KEY (usuario_id) REFERENCES usuario (id_usuario)
 ) ENGINE=InnoDB;
 
 
@@ -183,17 +186,27 @@ SELECT '/admin', TRUE, id_rol FROM rol WHERE rol = 'ADMIN';
 INSERT IGNORE INTO ruta (ruta, requiere_rol, id_rol)
 SELECT '/admin/**', TRUE, id_rol FROM rol WHERE rol = 'ADMIN';
 
---- Datos de prueba
+-- Datos de prueba
 
 INSERT INTO cabana (nombre, descripcion, num_habitaciones, descripcion_camas, capacidad, precio_crc, precio_usd, foto_url, estado)
-SELECT 'Cabaña #1', 'Cabaña con balcon y vistas a la montaña', 2, 'Una cama matrimonial y camas individuales', 6, 45000.00, 90.00, NULL, 'ACTIVA'
+SELECT 'Cabaña #1', 'Cabaña con balcon y vistas a la montaña', 2, 'Una cama matrimonial y camas individuales', 6, 45000.00, 90.00, '/uploads/cabana/img00000000000004.jpeg', 'ACTIVA'
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM cabana WHERE nombre = 'Cabaña #1');
 
 INSERT INTO cabana (nombre, descripcion, num_habitaciones, descripcion_camas, capacidad, precio_crc, precio_usd, foto_url, estado)
-SELECT 'Cabaña #2', 'Cabaña con terraza y senderos.', 2, 'Una cama matrimonial y camas individuales', 6, 45000.00, 90.00, NULL, 'ACTIVA'
+SELECT 'Cabaña #2', 'Cabaña con terraza y senderos.', 2, 'Una cama matrimonial y camas individuales', 6, 45000.00, 90.00, '/uploads/cabana/img00000000000005.jpeg', 'ACTIVA'
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM cabana WHERE nombre = 'Cabaña #2');
+
+INSERT INTO servicio_extra (nombre, descripcion, precio_crc, precio_usd, activo)
+SELECT 'Leña Extra', 'Paquete adicional de leña para la chimenea', 5000.00, 10.00, TRUE
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM servicio_extra WHERE nombre = 'Leña Extra');
+
+INSERT INTO servicio_extra (nombre, descripcion, precio_crc, precio_usd, activo)
+SELECT 'Toallas Extra', 'Juego adicional de toallas', 3000.00, 6.00, TRUE
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM servicio_extra WHERE nombre = 'Toallas Extra');
 
 INSERT INTO usuario (username, correo, password, telefono, activo, fecha_registro)
 VALUES ('cliente', 'cliente@example.com', '$2a$10$66ZrEJZGZd5XtbAGG2YwROzjFGMA7kXApOhMkZ63/qtHQzzSuvL.i', '88880000', TRUE, CURRENT_TIMESTAMP)
@@ -202,17 +215,37 @@ ON DUPLICATE KEY UPDATE
     activo = TRUE;
 
 INSERT IGNORE INTO usuario_rol (id_usuario, id_rol)
-SELECT u.id, r.id_rol FROM usuario u JOIN rol r ON r.rol = 'USER'
+SELECT u.id_usuario, r.id_rol FROM usuario u JOIN rol r ON r.rol = 'USER'
 WHERE u.correo = 'cliente@example.com';
+
+INSERT INTO usuario (username, correo, password, telefono, activo, fecha_registro)
+VALUES ('admin', 'admin@example.com', '$2a$10$/IX4pgOv6KbGb0OmMsywK.HHieCNmXyTbxnK.cZpSHzRh1qncYV.G', NULL, TRUE, CURRENT_TIMESTAMP)
+ON DUPLICATE KEY UPDATE
+    password = '$2a$10$/IX4pgOv6KbGb0OmMsywK.HHieCNmXyTbxnK.cZpSHzRh1qncYV.G',
+    activo = TRUE;
+
+INSERT IGNORE INTO usuario_rol (id_usuario, id_rol)
+SELECT u.id_usuario, r.id_rol FROM usuario u JOIN rol r ON r.rol = 'ADMIN'
+WHERE u.correo = 'admin@example.com';
+
+INSERT INTO usuario (username, correo, password, telefono, activo, fecha_registro)
+VALUES ('recepcion', 'recepcion@example.com', '$2a$10$RpgdmsN2ovb1BF1mJvg0ruLJiEnYZoyyMpey7HuKiso73CCNuuu9O', '00008888', TRUE, CURRENT_TIMESTAMP)
+ON DUPLICATE KEY UPDATE
+    password = '$2a$10$RpgdmsN2ovb1BF1mJvg0ruLJiEnYZoyyMpey7HuKiso73CCNuuu9O',
+    activo = TRUE;
+
+INSERT IGNORE INTO usuario_rol (id_usuario, id_rol)
+SELECT u.id_usuario, r.id_rol FROM usuario u JOIN rol r ON r.rol = 'RECEPCION'
+WHERE u.correo = 'recepcion@example.com';
 
 
 INSERT INTO reserva (codigo, usuario_id, cabana_id, nombre_huesped, fecha_entrada, fecha_salida, cantidad_huespedes, lleva_mascotas, moneda, precio_noche_aplicado, total, estado, origen, fecha_creacion, fecha_limite_pago)
-SELECT 'RES-PRUEBA-001', (SELECT id FROM usuario WHERE correo = 'cliente@example.com' LIMIT 1), (SELECT id FROM cabana WHERE nombre = 'Cabaña #1' ORDER BY id LIMIT 1), 'Cliente Prueba', '2026-12-10', '2026-12-13', 4, FALSE, 'CRC', 45000.00, 135000.00, 'CONFIRMADA', 'WEB', CURRENT_TIMESTAMP, NULL
+SELECT 'RES-PRUEBA-001', (SELECT id_usuario FROM usuario WHERE correo = 'cliente@example.com' LIMIT 1), (SELECT id FROM cabana WHERE nombre = 'Cabaña #1' ORDER BY id LIMIT 1), 'Cliente Prueba', '2026-12-10', '2026-12-13', 4, FALSE, 'CRC', 45000.00, 135000.00, 'CONFIRMADA', 'WEB', CURRENT_TIMESTAMP, NULL
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM reserva WHERE codigo = 'RES-PRUEBA-001');
 
 INSERT INTO reserva (codigo, usuario_id, cabana_id, nombre_huesped, fecha_entrada, fecha_salida, cantidad_huespedes, lleva_mascotas, moneda, precio_noche_aplicado, total, estado, origen, fecha_creacion, fecha_limite_pago)
-SELECT 'RES-PRUEBA-002', (SELECT id FROM usuario WHERE correo = 'cliente@example.com' LIMIT 1), (SELECT id FROM cabana WHERE nombre = 'Cabaña #2' ORDER BY id LIMIT 1), 'Cliente Prueba', '2027-01-15', '2027-01-17', 2, FALSE, 'USD', 90.00, 180.00, 'CONFIRMADA', 'WEB', CURRENT_TIMESTAMP, NULL
+SELECT 'RES-PRUEBA-002', (SELECT id_usuario FROM usuario WHERE correo = 'cliente@example.com' LIMIT 1), (SELECT id FROM cabana WHERE nombre = 'Cabaña #2' ORDER BY id LIMIT 1), 'Cliente Prueba', '2027-01-15', '2027-01-17', 2, FALSE, 'USD', 90.00, 180.00, 'CONFIRMADA', 'WEB', CURRENT_TIMESTAMP, NULL
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM reserva WHERE codigo = 'RES-PRUEBA-002');
 

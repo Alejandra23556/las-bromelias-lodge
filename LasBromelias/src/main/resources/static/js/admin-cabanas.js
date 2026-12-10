@@ -13,7 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("cabanaId").value = "";
             document.getElementById("cabanaFotoUrl").value = "";
             const editando = button.dataset.mode === "editar";
-            document.getElementById("cabanaModalTitle").textContent = editando ? "Editar cabaña" : "Agregar cabaña";
+            document.getElementById("cabanaModalTitle").textContent = editando
+                ? (modal.dataset.tituloEditar || "Editar cabaña")
+                : (modal.dataset.tituloCrear || "Agregar cabaña");
 
             if (editando) {
                 document.getElementById("cabanaId").value = button.dataset.id || "";

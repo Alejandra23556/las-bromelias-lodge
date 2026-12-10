@@ -3,11 +3,11 @@
 <div th:fragment="botonNuevaReservacion" class="container my-4">
     <div class="reserva-cta d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 p-4 shadow-sm">
         <div class="text-center text-md-start">
-            <h3 class="mb-1 fw-bold" style="color: #2D1A0E;">¿Listo para tu próxima estadía?</h3>
-            <p class="mb-0 text-dark">Planea tu visita a Las Bromelias Lodge.</p>
+            <h3 class="mb-1 fw-bold" style="color: #2D1A0E;" th:text="#{cliente.cta.titulo}">¿Listo para tu próxima estadía?</h3>
+            <p class="mb-0 text-dark" th:text="#{cliente.cta.texto}">Planea tu visita a Las Bromelias Lodge.</p>
         </div>
     <a th:href="@{/cliente/reservas/nueva}" class="btn btn-custom rounded-2 px-4 py-2 fw-semibold text-nowrap">
-            Hacer nueva reservación
+            <span th:text="#{cliente.cta.boton}">Hacer nueva reservación</span>
         </a>
     </div>
 </div>
@@ -16,10 +16,10 @@
 <!-- Fragmento 2: Tabla Mis Reservas -->
 
 <div th:fragment="tablaReservas" class="container py-4">
-    <h2 class="mb-4 fw-bold" style="color: #2D1A0E;">Mis Reservas</h2>
+    <h2 class="mb-4 fw-bold" style="color: #2D1A0E;" th:text="#{menu.misReservas}">Mis Reservas</h2>
 
     <div th:if="${#lists.isEmpty(reservas)}" class="alert border-0 shadow-sm p-4 rounded-4 text-center" style="background-color: #f1f3f5; color: #2D1A0E;">
-                <p class="mb-0 fw-semibold">Todavía no tienes reservas registradas.</p>
+                <p class="mb-0 fw-semibold" th:text="#{cliente.vacio}">Todavía no tienes reservas registradas.</p>
     </div>
 
     <div th:if="${not #lists.isEmpty(reservas)}" class="card border-0 shadow-sm rounded-4 overflow-hidden">
@@ -27,15 +27,15 @@
             <table class="table table-hover align-middle mb-0">
                 <thead style="background-color: #2D1A0E; color: #f1f3f5;">
                 <tr>
-                    <th class="py-3 px-4">Código</th>
-                    <th class="py-3 px-4">Cabaña</th>
-                    <th class="py-3 px-4">Huésped</th>
-                    <th class="py-3 px-4">Entrada</th>
-                    <th class="py-3 px-4">Salida</th>
-                    <th class="py-3 px-4 text-center">Huéspedes</th>
-                    <th class="py-3 px-4">Total</th>
-                    <th class="py-3 px-4 text-center">Estado</th>
-                    <th class="py-3 px-4 text-center">Acciones</th>
+                    <th class="py-3 px-4" th:text="#{comun.codigo}">Código</th>
+                    <th class="py-3 px-4" th:text="#{comun.cabana}">Cabaña</th>
+                    <th class="py-3 px-4" th:text="#{comun.huesped}">Huésped</th>
+                    <th class="py-3 px-4" th:text="#{comun.entrada}">Entrada</th>
+                    <th class="py-3 px-4" th:text="#{comun.salida}">Salida</th>
+                    <th class="py-3 px-4 text-center" th:text="#{comun.huespedes}">Huéspedes</th>
+                    <th class="py-3 px-4" th:text="#{comun.total}">Total</th>
+                    <th class="py-3 px-4 text-center" th:text="#{comun.estado}">Estado</th>
+                    <th class="py-3 px-4 text-center" th:text="#{comun.acciones}">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -50,7 +50,7 @@
                     <td class="px-4 text-center">
 
                         <span class="badge rounded-pill px-3 py-2"
-                              th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(reserva.estado, '_', ' ')))}"
+                              th:text="#{estado.__${reserva.estado}__}"
                               th:classappend="${reserva.estado == 'CONFIRMADA' ? 'bg-success text-white'
                                               : (reserva.estado == 'PENDIENTE_PAGO' ? 'bg-warning text-dark'
                                               : (reserva.estado == 'PAGO_POR_VERIFICAR' ? 'bg-info text-dark'
@@ -61,7 +61,7 @@
                         <a th:href="@{/cliente/reservas/{id}(id=${reserva.id})}"
                            class="btn btn-sm rounded-2 px-3 text-nowrap"
                            th:classappend="${reserva.estado == 'PENDIENTE_PAGO' ? 'btn-custom' : 'btn-outline-custom'}">
-                            <span th:text="${reserva.estado == 'PENDIENTE_PAGO'} ? 'Pagar / Ver detalle' : 'Ver detalle'">Ver detalle</span>
+                            <span th:text="${reserva.estado == 'PENDIENTE_PAGO'} ? #{cliente.pagarDetalle} : #{cliente.verDetalle}">Ver detalle</span>
                         </a>
                     </td>
                 </tr>

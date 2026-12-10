@@ -3,18 +3,18 @@
 <div th:fragment="formReserva">
     <form th:action="@{/cliente/reservas/crear}" method="post" class="reserva-form p-4 p-md-5 shadow-sm">
         <p th:if="${errorReserva}" th:text="${errorReserva}" class="alert alert-danger"></p>
-        <h2 class="mb-4 fw-bold" style="color: #2D1A0E;">Elija la fecha</h2>
+        <h2 class="mb-4 fw-bold" style="color: #2D1A0E;" th:text="#{reserva.form.fecha}">Elija la fecha</h2>
 
         <div class="row g-3 mb-4">
             <div class="col-md-6">
-                <label for="fechaEntrada" class="form-label fw-semibold">Llegada</label>
+                <label for="fechaEntrada" class="form-label fw-semibold" th:text="#{reserva.form.llegada}">Llegada</label>
                 <div class="input-group">
                     <input type="date" id="fechaEntrada" name="fechaEntrada"
                            class="form-control rounded-1" required>
                 </div>
             </div>
             <div class="col-md-6">
-                <label for="fechaSalida" class="form-label fw-semibold">Salida</label>
+                <label for="fechaSalida" class="form-label fw-semibold" th:text="#{comun.salida}">Salida</label>
                 <div class="input-group">
                     <input type="date" id="fechaSalida" name="fechaSalida"
                            class="form-control rounded-1" required>
@@ -22,7 +22,7 @@
             </div>
         </div>
 
-        <h2 class="mb-3 fw-bold" style="color: #2D1A0E;">Elija la cabaña</h2>
+        <h2 class="mb-3 fw-bold" style="color: #2D1A0E;" th:text="#{reserva.form.cabana}">Elija la cabaña</h2>
         <div class="row g-3 mb-4">
             <div class="col-md-6" th:each="cabana : ${cabanas}">
                 <input type="radio" class="btn-check" name="cabanaId"
@@ -38,20 +38,20 @@
         </div>
 
         <div class="mb-3">
-            <label for="nombreHuesped" class="form-label fw-semibold">Nombre de la persona que se hospeda</label>
+            <label for="nombreHuesped" class="form-label fw-semibold" th:text="#{reserva.form.nombreHuesped}">Nombre de la persona que se hospeda</label>
             <input type="text" id="nombreHuesped" name="nombreHuesped" th:value="${param.nombreHuesped}"
-                   class="form-control rounded-1" maxlength="100" placeholder="Nombre completo" required>
+                   class="form-control rounded-1" maxlength="100" placeholder="Nombre completo" th:placeholder="#{comun.nombreCompleto}" required>
         </div>
 
         <div class="mb-4">
-            <label for="cantidadHuespedes" class="form-label fw-semibold">Cantidad de personas</label>
+            <label for="cantidadHuespedes" class="form-label fw-semibold" th:text="#{reserva.form.cantidad}">Cantidad de personas</label>
             <input type="number" id="cantidadHuespedes" name="cantidadHuespedes"
-                   class="form-control rounded-1" min="1" placeholder="Cantidad de personas" required>
+                   class="form-control rounded-1" min="1" placeholder="Cantidad de personas" th:placeholder="#{reserva.form.cantidad}" required>
         </div>
 
         <div class="text-center">
             <button type="submit" class="btn btn-custom rounded-2 px-5 py-2 fw-semibold">
-                Realizar Reserva
+                <span th:text="#{reserva.form.boton}">Realizar Reserva</span>
             </button>
         </div>
     </form>
@@ -69,11 +69,11 @@
     <!-- Encabezado -->
     <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
         <div>
-            <h2 class="detalle-titulo">Reserva</h2>
+            <h2 class="detalle-titulo" th:text="#{comun.reserva}">Reserva</h2>
             <p class="detalle-codigo mb-0" th:text="${reserva.codigo}">example-#124</p>
         </div>
         <span class="badge rounded-pill px-3 py-2"
-              th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(reserva.estado, '_', ' ')))}"
+              th:text="#{estado.__${reserva.estado}__}"
               th:classappend="${reserva.estado == 'PENDIENTE_PAGO' ? 'bg-warning text-dark'
                               : (reserva.estado == 'PAGO_POR_VERIFICAR' ? 'bg-info text-dark'
                               : (reserva.estado == 'CANCELADA' ? 'bg-danger' : 'bg-success'))}">Pendiente pago</span>
@@ -83,16 +83,16 @@
 
     <div class="detalle-card p-4 mb-2">
         <h4 class="mb-3" th:text="${reserva.cabana.nombre}">Cabaña #1</h4>
-        <p class="mb-1">Huésped <span class="fw-semibold" th:text="${reserva.nombreHuesped}">Nombre</span></p>
-        <p class="mb-1">Fecha Entrada <span th:text="${#temporals.format(reserva.fechaEntrada, 'dd/MM/yyyy')}">X-X-XXX</span></p>
-        <p class="mb-1">Fecha Salida <span th:text="${#temporals.format(reserva.fechaSalida, 'dd/MM/yyyy')}">X-X-XXX</span></p>
-        <p class="mb-1"><span th:text="${noches}">3</span> Noches</p>
-        <p class="mb-3"><span th:text="${reserva.cantidadHuespedes}">2</span> Huéspedes</p>
+        <p class="mb-1"><span th:text="#{comun.huesped}">Huésped</span> <span class="fw-semibold" th:text="${reserva.nombreHuesped}">Nombre</span></p>
+        <p class="mb-1"><span th:text="#{reserva.detalle.entrada}">Fecha Entrada</span> <span th:text="${#temporals.format(reserva.fechaEntrada, 'dd/MM/yyyy')}">X-X-XXX</span></p>
+        <p class="mb-1"><span th:text="#{reserva.detalle.salida}">Fecha Salida</span> <span th:text="${#temporals.format(reserva.fechaSalida, 'dd/MM/yyyy')}">X-X-XXX</span></p>
+        <p class="mb-1"><span th:text="${noches}">3</span> <span th:text="#{reserva.detalle.noches}">Noches</span></p>
+        <p class="mb-3"><span th:text="${reserva.cantidadHuespedes}">2</span> <span th:text="#{comun.huespedes}">Huéspedes</span></p>
 
 
         <div class="small">
             <div class="d-flex justify-content-between">
-                <span>Cabaña (<span th:text="${noches}">3</span> &times;
+                <span><span th:text="#{comun.cabana}">Cabaña</span> (<span th:text="${noches}">3</span> &times;
                     <span th:text="${#numbers.formatDecimal(reserva.precioNocheAplicado, 1, formato, 2, 'COMMA')}">0,00</span>)</span>
                 <span th:text="${#numbers.formatDecimal(totalCabana, 1, formato, 2, 'COMMA')}">0,00</span>
             </div>
@@ -104,22 +104,22 @@
 
         <hr class="my-3">
         <div class="d-flex justify-content-between align-items-center">
-            <span class="detalle-total-label">Total</span>
+            <span class="detalle-total-label" th:text="#{comun.total}">Total</span>
             <span class="detalle-total-monto"
                   th:text="${#numbers.formatDecimal(reserva.total, 1, formato, 2, 'COMMA') + ' ' + reserva.moneda}">95 000,00</span>
         </div>
     </div>
     <p th:if="${pendientePago}" class="small text-muted mb-4">
-        Fecha límite de pago:
+        <span th:text="#{reserva.detalle.limitePago}">Fecha límite de pago:</span>
         <strong th:text="${#temporals.format(reserva.fechaLimitePago, 'dd/MM/yyyy HH:mm')}">01/01/2026 12:00</strong>
     </p>
 
 
-    <h4 class="detalle-subtitulo mt-4 mb-3">Servicios Extra</h4>
+    <h4 class="detalle-subtitulo mt-4 mb-3" th:text="#{reserva.detalle.servicios}">Servicios Extra</h4>
 
 
     <form th:if="${pendientePago}" th:action="@{/cliente/reservas/{id}/servicios(id=${reserva.id})}" method="post" class="mb-4">
-        <p th:if="${#lists.isEmpty(serviciosDisponibles)}" class="text-muted">No hay servicios extra disponibles por ahora.</p>
+        <p th:if="${#lists.isEmpty(serviciosDisponibles)}" class="text-muted" th:text="#{reserva.detalle.sinServiciosDisponibles}">No hay servicios extra disponibles por ahora.</p>
 
         <div th:each="s : ${serviciosDisponibles}"
              class="detalle-servicio d-flex justify-content-between align-items-center gap-3 py-2 border-bottom">
@@ -136,19 +136,19 @@
                       th:text="${#numbers.formatDecimal(reserva.moneda == 'USD' ? s.precioUsd : s.precioCrc, 1, formato, 2, 'COMMA')}">0,00</span>
                 <input type="number" min="1" max="99" class="form-control form-control-sm detalle-servicio-cantidad"
                        th:name="|cantidad_${s.id}|" th:value="${cantidades.containsKey(s.id) ? cantidades.get(s.id) : 1}"
-                       th:attr="aria-label='Cantidad de ' + ${s.nombre}">
+                       th:attr="aria-label=#{reserva.detalle.cantidadDe(${s.nombre})}">
             </div>
         </div>
 
         <div class="text-end mt-3" th:unless="${#lists.isEmpty(serviciosDisponibles)}">
             <button type="submit" class="btn btn-outline-custom rounded-2 px-4">
-                Guardar servicios
+                <span th:text="#{reserva.detalle.guardarServicios}">Guardar servicios</span>
             </button>
         </div>
     </form>
 
     <div th:unless="${pendientePago}" class="mb-4">
-        <p th:if="${#lists.isEmpty(servicios)}" class="text-muted">Esta reserva no tiene servicios extra.</p>
+        <p th:if="${#lists.isEmpty(servicios)}" class="text-muted" th:text="#{reserva.detalle.sinServicios}">Esta reserva no tiene servicios extra.</p>
         <ul th:unless="${#lists.isEmpty(servicios)}" class="list-unstyled mb-0">
             <li th:each="d : ${servicios}" class="py-1">
                 <span th:text="${d.servicio.nombre}">Leña Extra</span> &times; <span th:text="${d.cantidad}">1</span>
@@ -157,23 +157,23 @@
     </div>
 
     <div th:if="${reserva.estado == 'PAGO_POR_VERIFICAR'}" class="alert border-0 shadow-sm rounded-3" style="background-color: #ECE6DA; color: #4A2E1B;">
-        Pago en revisión por recepción.
+        <span th:text="#{reserva.detalle.pagoRevision}">Pago en revisión por recepción.</span>
         <div th:unless="${#lists.isEmpty(pagos)}" class="small mt-2">
-            Método: <strong th:text="${pagos[0].metodo}">SINPE</strong>
-            <span th:if="${pagos[0].numeroComprobante}">, comprobante: <strong th:text="${pagos[0].numeroComprobante}">123</strong></span>
+            <span th:text="#{reserva.detalle.metodo}">Método:</span> <strong th:text="${pagos[0].metodo}">SINPE</strong>
+            <span th:if="${pagos[0].numeroComprobante}">, <span th:text="#{reserva.detalle.comprobante}">comprobante:</span> <strong th:text="${pagos[0].numeroComprobante}">123</strong></span>
         </div>
     </div>
 
     <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mt-4">
         <a th:href="@{/cliente/inicio}" class="btn btn-outline-custom rounded-2 px-4">
-            Mis reservas
+            <span th:text="#{menu.misReservas}">Mis reservas</span>
         </a>
         <div th:if="${pendientePago}" class="d-flex flex-column flex-sm-row gap-2">
             <button type="button" class="btn btn-outline-danger rounded-2 px-4" data-bs-toggle="modal" data-bs-target="#modalCancelar">
-                Cancelar reserva
+                <span th:text="#{reserva.cancelar}">Cancelar reserva</span>
             </button>
             <button type="button" class="btn btn-custom rounded-2 px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalPago">
-                Pagar reserva
+                <span th:text="#{reserva.pagar}">Pagar reserva</span>
             </button>
         </div>
     </div>
@@ -188,39 +188,39 @@
             <div class="modal-content p-3 p-md-4">
                 <form th:action="@{/cliente/reservas/{id}/pagar(id=${reserva.id})}" method="post">
                     <div class="d-flex justify-content-between align-items-start mb-3">
-                        <h3 id="tituloModalPago" class="mb-0">Detalle de Pago</h3>
+                        <h3 id="tituloModalPago" class="mb-0" th:text="#{reserva.pago.titulo}">Detalle de Pago</h3>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                     </div>
 
                     <p th:if="${error}" th:text="${error}" class="alert alert-danger py-2"></p>
 
-                    <p class="mb-3">Monto a pagar:
+                    <p class="mb-3"><span th:text="#{reserva.pago.monto}">Monto a pagar:</span>
                         <strong th:text="${#numbers.formatDecimal(reserva.total, 1, 'WHITESPACE', 2, 'COMMA') + ' ' + reserva.moneda}">95 000,00 CRC</strong>
                     </p>
 
-                    <h5 class="mb-3">Método de pago</h5>
+                    <h5 class="mb-3" th:text="#{comun.metodoPago}">Método de pago</h5>
 
                     <input type="radio" class="btn-check" name="metodo" id="metodoSinpe" value="SINPE" checked>
                     <input type="radio" class="btn-check" name="metodo" id="metodoEfectivo" value="EFECTIVO">
 
                     <div class="d-flex flex-wrap gap-3 mb-4">
                         <label for="metodoSinpe" class="btn btn-metodo-pago py-1">SINPE</label>
-                        <label for="metodoEfectivo" class="btn btn-metodo-pago py-1">Efectivo</label>
+                        <label for="metodoEfectivo" class="btn btn-metodo-pago py-1" th:text="#{comun.efectivo}">Efectivo</label>
                     </div>
 
-                    <h5 class="mb-3">Ingrese los Datos</h5>
+                    <h5 class="mb-3" th:text="#{reserva.pago.datos}">Ingrese los Datos</h5>
 
                     <div class="datos-pago datos-sinpe">
                         <input type="text" name="numeroComprobante" maxlength="50"
-                               class="form-control input-pago py-2" placeholder="Número de Comprobante">
+                               class="form-control input-pago py-2" placeholder="Número de Comprobante" th:placeholder="#{reserva.pago.comprobante}">
                     </div>
 
                     <div class="datos-pago datos-efectivo">
-                        <p class="mb-0">El pago se realiza en la recepción del lodge.</p>
+                        <p class="mb-0" th:text="#{reserva.pago.efectivo}">El pago se realiza en la recepción del lodge.</p>
                     </div>
 
                     <div class="text-center mt-4">
-                        <button type="submit" class="btn btn-realizar-pago px-5 py-2">Realizar Pago</button>
+                        <button type="submit" class="btn btn-realizar-pago px-5 py-2" th:text="#{reserva.pago.boton}">Realizar Pago</button>
                     </div>
                 </form>
             </div>
@@ -240,12 +240,12 @@
     <div class="modal fade modal-pago" id="modalCancelar" tabindex="-1" aria-labelledby="tituloModalCancelar" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content p-3 p-md-4 text-center">
-                <h3 id="tituloModalCancelar" class="mb-3">Cancelar reserva</h3>
-                <p>¿Seguro que deseas cancelar la reserva <strong th:text="${reserva.codigo}">RES</strong>?</p>
+                <h3 id="tituloModalCancelar" class="mb-3" th:text="#{reserva.cancelar}">Cancelar reserva</h3>
+                <p><span th:text="#{reserva.cancelar.pregunta}">¿Seguro que deseas cancelar la reserva</span> <strong th:text="${reserva.codigo}">RES</strong>?</p>
                 <form th:action="@{/cliente/reservas/{id}/cancelar(id=${reserva.id})}" method="post"
                       class="d-flex justify-content-center gap-2 mt-3">
-                    <button type="button" class="btn btn-outline-custom rounded-2 px-4" data-bs-dismiss="modal">Volver</button>
-                    <button type="submit" class="btn btn-danger rounded-2 px-4">Sí, cancelar</button>
+                    <button type="button" class="btn btn-outline-custom rounded-2 px-4" data-bs-dismiss="modal" th:text="#{comun.volver}">Volver</button>
+                    <button type="submit" class="btn btn-danger rounded-2 px-4" th:text="#{reserva.cancelar.si}">Sí, cancelar</button>
                 </form>
             </div>
         </div>

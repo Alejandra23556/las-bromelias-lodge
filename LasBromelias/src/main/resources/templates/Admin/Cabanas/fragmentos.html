@@ -2,12 +2,12 @@
 
 <!-- Fragmento de formulario de crear/editar cabaña -->
 
-<section th:fragment="formulario" class="modal fade" id="cabanaModal" tabindex="-1" aria-labelledby="cabanaModalTitle" aria-hidden="true">
+<section th:fragment="formulario" class="modal fade" id="cabanaModal" tabindex="-1" th:data-titulo-crear="#{admin.cabanas.agregar}" th:data-titulo-editar="#{admin.cabanas.editar}" aria-labelledby="cabanaModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content admin-modal">
             <form id="cabanaForm" th:action="@{/admin/cabanas/guardar}" method="post" enctype="multipart/form-data">
                 <div class="modal-header admin-modal-header">
-                    <div><h2 class="modal-title" id="cabanaModalTitle">Agregar cabaña</h2></div>
+                    <div><h2 class="modal-title" id="cabanaModalTitle" th:text="#{admin.cabanas.agregar}">Agregar cabaña</h2></div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -15,49 +15,49 @@
                     <input type="hidden" id="cabanaFotoUrl" name="fotoUrl">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label for="cabanaNombre" class="form-label">Nombre</label>
+                            <label for="cabanaNombre" class="form-label" th:text="#{admin.cabanas.nombre}">Nombre</label>
                             <input id="cabanaNombre" name="nombre" type="text" class="form-control" maxlength="100" required>
                         </div>
                         <div class="col-md-6">
-                            <label for="cabanaEstado" class="form-label">Estado</label>
+                            <label for="cabanaEstado" class="form-label" th:text="#{comun.estado}">Estado</label>
                             <select id="cabanaEstado" name="estado" class="form-select" required>
-                                <option value="ACTIVA">Activa</option><option value="INACTIVA">Inactiva</option>
+                                <option value="ACTIVA" th:text="#{cabana.estado.ACTIVA}">Activa</option><option value="INACTIVA" th:text="#{cabana.estado.INACTIVA}">Inactiva</option>
                             </select>
                         </div>
                         <div class="col-12">
-                            <label for="cabanaDescripcion" class="form-label">Descripción</label>
+                            <label for="cabanaDescripcion" class="form-label" th:text="#{admin.cabanas.descripcion}">Descripción</label>
                             <textarea id="cabanaDescripcion" name="descripcion" rows="3" class="form-control" maxlength="3000"></textarea>
                         </div>
                         <div class="col-md-4">
-                            <label for="cabanaHabitaciones" class="form-label">Habitaciones</label>
+                            <label for="cabanaHabitaciones" class="form-label" th:text="#{admin.cabanas.habitaciones}">Habitaciones</label>
                             <input id="cabanaHabitaciones" name="numHabitaciones" type="number" min="1" step="1" class="form-control">
                         </div>
                         <div class="col-md-8">
-                            <label for="cabanaCamas" class="form-label">Descripción de camas</label>
-                            <input id="cabanaCamas" name="descripcionCamas" type="text" maxlength="255" class="form-control" placeholder="Ej. 1 cama matrimonial y 2 individuales">
+                            <label for="cabanaCamas" class="form-label" th:text="#{admin.cabanas.camas}">Descripción de camas</label>
+                            <input id="cabanaCamas" name="descripcionCamas" type="text" maxlength="255" class="form-control" placeholder="Ej. 1 cama matrimonial y 2 individuales" th:placeholder="#{admin.cabanas.camas.placeholder}">
                         </div>
                         <div class="col-md-4">
-                            <label for="cabanaCapacidad" class="form-label">Capacidad de huéspedes</label>
+                            <label for="cabanaCapacidad" class="form-label" th:text="#{admin.cabanas.capacidadHuespedes}">Capacidad de huéspedes</label>
                             <input id="cabanaCapacidad" name="capacidad" type="number" min="1" step="1" class="form-control" required>
                         </div>
                         <div class="col-md-4">
-                            <label for="cabanaPrecioCrc" class="form-label">Precio por noche (CRC)</label>
+                            <label for="cabanaPrecioCrc" class="form-label" th:text="#{admin.cabanas.precioCrc}">Precio por noche (CRC)</label>
                             <div class="input-group"><span class="input-group-text">₡</span><input id="cabanaPrecioCrc" name="precioCrc" type="number" min="0.01" step="0.01" class="form-control" required></div>
                         </div>
                         <div class="col-md-4">
-                            <label for="cabanaPrecioUsd" class="form-label">Precio por noche (USD)</label>
+                            <label for="cabanaPrecioUsd" class="form-label" th:text="#{admin.cabanas.precioUsd}">Precio por noche (USD)</label>
                             <div class="input-group"><span class="input-group-text">$</span><input id="cabanaPrecioUsd" name="precioUsd" type="number" min="0.01" step="0.01" class="form-control" required></div>
                         </div>
                         <div class="col-12">
-                            <label for="cabanaImagen" class="form-label">Fotografía</label>
+                            <label for="cabanaImagen" class="form-label" th:text="#{admin.cabanas.foto}">Fotografía</label>
                             <input id="cabanaImagen" name="imagenFile" type="file" class="form-control" accept="image/*">
                         </div>
                         <div class="col-12 d-none" id="cabanaPreviewWrap"><img id="cabanaPreview" class="admin-image-preview" alt="Vista previa de la cabaña"></div>
                     </div>
                 </div>
                 <div class="modal-footer admin-modal-footer">
-                    <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-custom">Guardar cabaña</button>
+                    <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal" th:text="#{comun.cancelar}">Cancelar</button>
+                    <button type="submit" class="btn btn-custom" th:text="#{admin.cabanas.guardar}">Guardar cabaña</button>
                 </div>
             </form>
         </div>
@@ -69,42 +69,42 @@
 <section th:fragment="listadoCabanas" class="admin-page container py-5">
     <div class="admin-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <h1 class="mb-0">Administrar cabañas</h1>
+            <h1 class="mb-0" th:text="#{menu.admin.cabanas}">Administrar cabañas</h1>
         </div>
         <button type="button" class="btn btn-custom admin-primary-action" data-bs-toggle="modal" data-bs-target="#cabanaModal" data-mode="crear">
-            Agregar cabaña
+            <span th:text="#{admin.cabanas.agregar}">Agregar cabaña</span>
         </button>
     </div>
 
-    <div th:if="${param.guardado}" class="alert admin-alert-success" role="status">La cabaña se guardó correctamente.</div>
-    <div th:if="${param.eliminado}" class="alert admin-alert-success" role="status">La cabaña se eliminó correctamente.</div>
+    <div th:if="${param.guardado}" class="alert admin-alert-success" role="status" th:text="#{admin.cabanas.guardado}">La cabaña se guardó correctamente.</div>
+    <div th:if="${param.eliminado}" class="alert admin-alert-success" role="status" th:text="#{admin.cabanas.eliminado}">La cabaña se eliminó correctamente.</div>
     <div th:if="${errorCabana}" class="alert alert-danger" role="alert" th:text="${errorCabana}"></div>
 
     <div class="admin-summary mb-4">
-        <div><span>Total de cabañas</span><strong th:text="${#lists.size(cabanas)}">0</strong></div>
+        <div><span th:text="#{admin.cabanas.total}">Total de cabañas</span><strong th:text="${#lists.size(cabanas)}">0</strong></div>
     </div>
 
     <div class="admin-table-card">
         <div class="admin-table-heading">
             <div>
-                <h2>Cabañas Registradas</h2>
+                <h2 th:text="#{admin.cabanas.registradas}">Cabañas Registradas</h2>
             </div>
         </div>
 
         <div th:if="${#lists.isEmpty(cabanas)}" class="admin-empty-state">
-                        <h3>Aún no hay cabañas</h3>
+                        <h3 th:text="#{admin.cabanas.vacio}">Aún no hay cabañas</h3>
         </div>
 
         <div th:if="${not #lists.isEmpty(cabanas)}" class="table-responsive">
             <table class="table admin-table align-middle mb-0">
                 <thead>
                 <tr>
-                    <th scope="col">Cabaña</th>
-                    <th scope="col">Capacidad</th>
-                    <th scope="col">Habitaciones</th>
-                    <th scope="col">Precio por noche</th>
-                    <th scope="col">Estado</th>
-                    <th scope="col" class="text-end">Acciones</th>
+                    <th scope="col" th:text="#{comun.cabana}">Cabaña</th>
+                    <th scope="col" th:text="#{admin.cabanas.capacidad}">Capacidad</th>
+                    <th scope="col" th:text="#{admin.cabanas.habitaciones}">Habitaciones</th>
+                    <th scope="col" th:text="#{cabanas.precioNoche}">Precio por noche</th>
+                    <th scope="col" th:text="#{comun.estado}">Estado</th>
+                    <th scope="col" class="text-end" th:text="#{comun.acciones}">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -114,11 +114,11 @@
                             <img th:if="${cabana.fotoUrl != null and !#strings.isEmpty(cabana.fotoUrl)}"
                                  th:src="${cabana.fotoUrl}" th:alt="${cabana.nombre}" class="admin-thumbnail">
                             <div th:unless="${cabana.fotoUrl != null and !#strings.isEmpty(cabana.fotoUrl)}" class="admin-thumbnail admin-thumbnail-placeholder">
-                                <span>Sin foto</span>
+                                <span th:text="#{comun.sinFoto}">Sin foto</span>
                             </div>
                             <div class="admin-record-primary">
                                 <strong th:text="${cabana.nombre}">Nombre de cabaña</strong>
-                                <span th:text="${cabana.descripcionCamas != null ? cabana.descripcionCamas : 'Sin descripción de camas'}">Camas</span>
+                                <span th:text="${cabana.descripcionCamas != null} ? ${cabana.descripcionCamas} : #{admin.cabanas.sinCamas}">Camas</span>
                             </div>
                         </div>
                     </td>
@@ -130,17 +130,17 @@
                     </td>
                     <td>
                         <span class="admin-status" th:classappend="${#strings.equalsIgnoreCase(cabana.estado, 'ACTIVA') ? 'is-active' : 'is-inactive'}">
-                            <span th:text="${#strings.capitalize(#strings.toLowerCase(cabana.estado))}">Activa</span>
+                            <span th:text="#{cabana.estado.__${#strings.toUpperCase(cabana.estado)}__}">Activa</span>
                         </span>
                     </td>
                     <td class="text-end text-nowrap">
                         <button type="button" class="btn btn-sm btn-admin-edit me-1" data-bs-toggle="modal" data-bs-target="#cabanaModal" data-mode="editar"
                                 th:attr="data-id=${cabana.id},data-nombre=${cabana.nombre},data-descripcion=${cabana.descripcion},data-habitaciones=${cabana.numHabitaciones},data-camas=${cabana.descripcionCamas},data-capacidad=${cabana.capacidad},data-precio-crc=${cabana.precioCrc},data-precio-usd=${cabana.precioUsd},data-estado=${cabana.estado},data-foto=${cabana.fotoUrl}">
-                            Editar
+                            <span th:text="#{comun.editar}">Editar</span>
                         </button>
                         <button type="button" class="btn btn-sm btn-admin-delete" data-bs-toggle="modal" data-bs-target="#eliminarCabanaModal"
                                 th:attr="data-id=${cabana.id},data-nombre=${cabana.nombre}">
-                            Eliminar
+                            <span th:text="#{comun.eliminar}">Eliminar</span>
                         </button>
                     </td>
                 </tr>
@@ -157,17 +157,17 @@
         <div class="modal-content admin-modal">
             <form th:action="@{/admin/cabanas/eliminar}" method="post">
                 <div class="modal-header admin-modal-header admin-modal-header-warning">
-                    <h2 class="modal-title fs-5" id="eliminarCabanaTitle">Confirmar eliminación</h2>
+                    <h2 class="modal-title fs-5" id="eliminarCabanaTitle" th:text="#{admin.cabanas.confirmarEliminar}">Confirmar eliminación</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
                     <input type="hidden" id="cabanaEliminarId" name="id">
-                    <p>¿Deseas eliminar la cabaña <strong id="cabanaEliminarNombre"></strong>?</p>
-                    <p class="small text-muted mb-0">No se podrá eliminar si ya tiene reservas asociadas.</p>
+                    <p><span th:text="#{admin.cabanas.eliminar.pregunta}">¿Deseas eliminar la cabaña</span> <strong id="cabanaEliminarNombre"></strong>?</p>
+                    <p class="small text-muted mb-0" th:text="#{admin.cabanas.eliminar.nota}">No se podrá eliminar si ya tiene reservas asociadas.</p>
                 </div>
                 <div class="modal-footer admin-modal-footer">
-                    <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-admin-delete">Eliminar</button>
+                    <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal" th:text="#{comun.cancelar}">Cancelar</button>
+                    <button type="submit" class="btn btn-admin-delete" th:text="#{comun.eliminar}">Eliminar</button>
                 </div>
             </form>
         </div>

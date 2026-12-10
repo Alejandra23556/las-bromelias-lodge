@@ -11,7 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
             form.reset();
             rolesError.classList.add("d-none");
             const editando = button.dataset.mode === "editar";
-            document.getElementById("usuarioModalTitle").textContent = editando ? "Editar usuario" : "Agregar usuario";
+            document.getElementById("usuarioModalTitle").textContent = editando
+                ? (modal.dataset.tituloEditar || "Editar usuario")
+                : (modal.dataset.tituloCrear || "Agregar usuario");
             document.getElementById("usuarioId").value = editando ? button.dataset.id || "" : "";
             document.getElementById("usuarioUsername").value = editando ? button.dataset.username || "" : "";
             document.getElementById("usuarioCorreo").value = editando ? button.dataset.correo || "" : "";
@@ -20,7 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const password = document.getElementById("usuarioPassword");
             password.value = "";
             password.required = !editando;
-            password.placeholder = editando ? "Dejar vacío para conservar la actual" : "Contraseña inicial";
+            password.placeholder = editando
+                ? (modal.dataset.passwordEditar || "Dejar vacío para conservar la actual")
+                : (modal.dataset.passwordCrear || "Contraseña inicial");
             document.getElementById("usuarioPasswordHelp").textContent = editando
                 ? "Si escribes una contraseña nueva, se codificará antes de guardarla."
                 : "La contraseña se guardará codificada.";
