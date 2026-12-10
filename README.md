@@ -232,7 +232,6 @@ El cliente de prueba tiene dos reservas confirmadas: `RES-PRUEBA-001` (Cabaña #
 ## Prototipo y Documentación
 * **Prototipo en Figma:** [Ver Prototipo Navegable](https://www.figma.com/design/H83VJLCOkHO54u5D0KVTvD/Prototipo-Las-Bromelias?node-id=0-1)
 * **Planteamiento y backlog (Avance 1):** [`docs/planteamiento_y_backlog.md`](docs/planteamiento_y_backlog.md)
-* **Artículo científico (IEEE):** ⚠️ **PENDIENTE: agregar enlace**
 
 ---
 
