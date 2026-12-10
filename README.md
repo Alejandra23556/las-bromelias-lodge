@@ -190,7 +190,6 @@ El proyecto Spring Boot está dentro de la carpeta `LasBromelias`.
    - el usuario MySQL `app_bromelias`, que usa la aplicación;
    - los datos de prueba: roles, rutas, 2 cabañas, 2 servicios extra, 3 usuarios de prueba y 2 reservas.
 
-> Si ejecutas el script desde la consola de `mysql` en Windows, agrega `--default-character-set=utf8mb4` para que las tildes y la ñ se guarden correctamente.
 
 ### 4. Configuración
 La configuración está en `LasBromelias/src/main/resources/application.properties`:
