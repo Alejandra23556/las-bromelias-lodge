@@ -51,7 +51,7 @@ public class RecepcionController {
             reservas = reservaService.getReservasRecepcion(filtro, null, null);
         }
 
-        //Pago pendiente de revisar de cada reserva "por verificar" (para el modal de verificar pago)
+        //Pago pendiente de revisar de cada reserva "por verificar"
         Map<Long, Pago> pagosPorVerificar = new HashMap<>();
         Map<Long, Boolean> vencidas = new HashMap<>();
         for (Reserva reserva : reservas) {
@@ -74,7 +74,8 @@ public class RecepcionController {
         return "Recepcion/listado";
     }
 
-    //Reserva manual: queda a nombre del recepcionista, con origen MANUAL y el nombre del huesped
+    //Reserva manual: el recepcionista puede crear reservas que no hayan sido solicitadas desde la pagina,
+    //Puede agregar el nombre del cliente de forma manual
     @PostMapping("/crear")
     public String crear(@RequestParam(required = false) String nombreHuesped,
                         @RequestParam(required = false) Long cabanaId,
@@ -109,7 +110,7 @@ public class RecepcionController {
             redirectAttributes.addFlashAttribute("mensajeRecepcion",
                     "Se creó la reserva " + nueva.getCodigo() + " a nombre de " + nueva.getNombreHuesped() + ".");
         } catch (IllegalArgumentException | IllegalStateException e) {
-            //Se vuelve a abrir el modal con los datos que se habian escrito
+
             Map<String, Object> datos = new HashMap<>();
             datos.put("nombreHuesped", nombreHuesped);
             datos.put("cabanaId", cabanaId);
@@ -123,7 +124,9 @@ public class RecepcionController {
         return volver(filtro, desde, hasta);
     }
 
-    //Aceptar o rechazar el pago que reporto el cliente
+    //Aceptar o rechazar el pago que reporto el cliente.
+    //Al manejar solo efectivo o sinpe, debe utilizarse este sistema de confirmacion de pago.
+
     @PostMapping("/{idReserva:\\d+}/verificar-pago")
     public String verificarPago(@PathVariable Long idReserva,
                                 @RequestParam String decision,
@@ -146,7 +149,8 @@ public class RecepcionController {
         return volver(filtro, desde, hasta);
     }
 
-    //Pago recibido en el mostrador (efectivo o SINPE)
+
+    //Pago realizado en el mostrador de recepcion si aun no se habia reportado por el cliente
     @PostMapping("/{idReserva:\\d+}/pago-mostrador")
     public String pagoMostrador(@PathVariable Long idReserva,
                                 @RequestParam(required = false) String metodo,
@@ -195,6 +199,8 @@ public class RecepcionController {
         return volver(filtro, desde, hasta);
     }
 
+    //Obtiene el Usuario de la BD a partir de la sesión actual
+    //La idea es tener registro de que movimiento hizo cada Rol
     private Usuario getUsuario(Principal principal) {
         return usuarioService.getUsuarioPorUsername(principal.getName())
                 .orElseThrow(() -> new IllegalArgumentException("No se encontró el usuario de la sesión."));

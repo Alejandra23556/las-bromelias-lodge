@@ -25,6 +25,12 @@ public class BitacoraReservaService {
         return bitacoraReservaRepository.findByReserva_IdOrderByFechaHoraDesc(idReserva);
     }
 
+    //Todos los registros de la bitacora, del mas reciente al mas viejo
+    @Transactional(readOnly = true)
+    public List<BitacoraReserva> getBitacoras() {
+        return bitacoraReservaRepository.findAllByOrderByFechaHoraDesc();
+    }
+
     //Metodo para actualizar o guardar(en caso de que no exista) una bitacora nueva en el panel de bitacoras.
     @Transactional
     public BitacoraReserva registrarCambioEstado(Reserva reserva, String estadoAnterior, String estadoNuevo, Usuario usuario) {

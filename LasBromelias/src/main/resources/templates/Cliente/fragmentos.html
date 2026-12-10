@@ -7,7 +7,7 @@
             <p class="mb-0 text-dark">Planea tu visita a Las Bromelias Lodge.</p>
         </div>
     <a th:href="@{/cliente/reservas/nueva}" class="btn btn-custom rounded-2 px-4 py-2 fw-semibold text-nowrap">
-            <i class="bi bi-plus-lg me-2"></i>Hacer nueva reservación
+            Hacer nueva reservación
         </a>
     </div>
 </div>
@@ -19,8 +19,7 @@
     <h2 class="mb-4 fw-bold" style="color: #2D1A0E;">Mis Reservas</h2>
 
     <div th:if="${#lists.isEmpty(reservas)}" class="alert border-0 shadow-sm p-4 rounded-4 text-center" style="background-color: #f1f3f5; color: #2D1A0E;">
-        <i class="bi bi-calendar-x fs-3 mb-2 d-block"></i>
-        <p class="mb-0 fw-semibold">Todavía no tienes reservas registradas.</p>
+                <p class="mb-0 fw-semibold">Todavía no tienes reservas registradas.</p>
     </div>
 
     <div th:if="${not #lists.isEmpty(reservas)}" class="card border-0 shadow-sm rounded-4 overflow-hidden">

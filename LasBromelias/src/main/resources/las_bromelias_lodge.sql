@@ -87,6 +87,7 @@ CREATE TABLE IF NOT EXISTS reserva (
   codigo VARCHAR(20) NOT NULL,
   usuario_id BIGINT UNSIGNED NOT NULL,
   cabana_id BIGINT UNSIGNED NOT NULL,
+  nombre_huesped VARCHAR(100) NOT NULL,
   fecha_entrada DATE NOT NULL,
   fecha_salida DATE NOT NULL,
   cantidad_huespedes INT UNSIGNED NOT NULL,
@@ -205,13 +206,13 @@ SELECT u.id, r.id_rol FROM usuario u JOIN rol r ON r.rol = 'USER'
 WHERE u.correo = 'cliente@example.com';
 
 
-INSERT INTO reserva (codigo, usuario_id, cabana_id, fecha_entrada, fecha_salida, cantidad_huespedes, lleva_mascotas, moneda, precio_noche_aplicado, total, estado, origen, fecha_creacion, fecha_limite_pago)
-SELECT 'RES-PRUEBA-001', (SELECT id FROM usuario WHERE correo = 'cliente@example.com' LIMIT 1), (SELECT id FROM cabana WHERE nombre = 'Cabaña #1' ORDER BY id LIMIT 1), '2026-12-10', '2026-12-13', 4, FALSE, 'CRC', 45000.00, 135000.00, 'CONFIRMADA', 'WEB', CURRENT_TIMESTAMP, NULL
+INSERT INTO reserva (codigo, usuario_id, cabana_id, nombre_huesped, fecha_entrada, fecha_salida, cantidad_huespedes, lleva_mascotas, moneda, precio_noche_aplicado, total, estado, origen, fecha_creacion, fecha_limite_pago)
+SELECT 'RES-PRUEBA-001', (SELECT id FROM usuario WHERE correo = 'cliente@example.com' LIMIT 1), (SELECT id FROM cabana WHERE nombre = 'Cabaña #1' ORDER BY id LIMIT 1), 'Cliente Prueba', '2026-12-10', '2026-12-13', 4, FALSE, 'CRC', 45000.00, 135000.00, 'CONFIRMADA', 'WEB', CURRENT_TIMESTAMP, NULL
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM reserva WHERE codigo = 'RES-PRUEBA-001');
 
-INSERT INTO reserva (codigo, usuario_id, cabana_id, fecha_entrada, fecha_salida, cantidad_huespedes, lleva_mascotas, moneda, precio_noche_aplicado, total, estado, origen, fecha_creacion, fecha_limite_pago)
-SELECT 'RES-PRUEBA-002', (SELECT id FROM usuario WHERE correo = 'cliente@example.com' LIMIT 1), (SELECT id FROM cabana WHERE nombre = 'Cabaña #2' ORDER BY id LIMIT 1), '2027-01-15', '2027-01-17', 2, FALSE, 'USD', 90.00, 180.00, 'CONFIRMADA', 'WEB', CURRENT_TIMESTAMP, NULL
+INSERT INTO reserva (codigo, usuario_id, cabana_id, nombre_huesped, fecha_entrada, fecha_salida, cantidad_huespedes, lleva_mascotas, moneda, precio_noche_aplicado, total, estado, origen, fecha_creacion, fecha_limite_pago)
+SELECT 'RES-PRUEBA-002', (SELECT id FROM usuario WHERE correo = 'cliente@example.com' LIMIT 1), (SELECT id FROM cabana WHERE nombre = 'Cabaña #2' ORDER BY id LIMIT 1), 'Cliente Prueba', '2027-01-15', '2027-01-17', 2, FALSE, 'USD', 90.00, 180.00, 'CONFIRMADA', 'WEB', CURRENT_TIMESTAMP, NULL
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM reserva WHERE codigo = 'RES-PRUEBA-002');
 

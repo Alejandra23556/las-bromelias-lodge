@@ -68,7 +68,7 @@ public class UsuarioService {
         return usuarioRepository.existsByUsernameOrCorreo(usernameNormalizado, correoNormalizado);
     }
 
-    //Guardar usuario nuevo al registrarse, o permite editar datos de un usuario existente.
+    //Guardar usuario nuevo al registrarse, o permite editar datos de un usuario existente
     @Transactional
     public Usuario save(Usuario usuario) {
         if (usuario == null) throw new IllegalArgumentException("Debe indicar los datos del usuario.");
@@ -117,7 +117,7 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
     }
 
-    //Guardar o actualizar desde el panel administrativo y reemplazar los roles elegidos.
+    //Guardar o actualizar datos. Solo un usuario tipo admin puede hacerlo
     @Transactional
     public Usuario saveAdministrado(Usuario usuario, List<Integer> idsRoles) {
         if (idsRoles == null || idsRoles.isEmpty()) {
@@ -155,7 +155,7 @@ public class UsuarioService {
                 .filter(u -> passwordEncoder.matches(clave, u.getPassword()));
     }
 
-    //Asigna una nueva contraseña (o clave temporal) y el estado de la cuenta.
+    //Asigna una nueva contraseña y el estado de la cuenta
     @Transactional
     public Usuario cambiarPassword(Usuario usuario, String nuevaPassword, boolean activo) {
         if (nuevaPassword == null || nuevaPassword.isBlank()) throw new IllegalArgumentException("La contraseña es obligatoria.");
@@ -172,7 +172,7 @@ public class UsuarioService {
         usuarioRepository.save(usuario);
     }
 
-    //Añadir un rol a un usuario existente. El controlador debe restringir esta operación a ADMIN.
+    //Añadir un rol a un usuario. Solo un usuario admin puede realizarlo
     @Transactional
     public Usuario asignarRolPorUsername(String username, String nombreRol) {
         if (username == null || username.isBlank()) {

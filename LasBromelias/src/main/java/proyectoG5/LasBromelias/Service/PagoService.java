@@ -17,6 +17,8 @@ import proyectoG5.LasBromelias.Repository.ReservaRepository;
 public class PagoService {
 
     //Metodos de pago que admite la tabla pago
+    //Por cuestiones de diseño y limitaciones de tiempo no se empleo paypal
+
     private static final List<String> METODOS = List.of("SINPE", "EFECTIVO");
 
     private final PagoRepository pagoRepository;
@@ -25,7 +27,7 @@ public class PagoService {
 
 
     //Se registra el Pago como POR_VERIFICAR y la reserva pasa a PAGO_POR_VERIFICAR,
-    //hasta que recepción lo apruebe (CONFIRMADA) o lo rechace (vuelve a PENDIENTE_PAGO).
+    //hasta que recepción lo apruebe (CONFIRMADA) o lo rechace (vuelve a PENDIENTE_PAGO)
 
     @Transactional
     public Pago registrarPago(Long idReserva, String metodo, String numeroComprobante, Usuario usuario) {
@@ -48,7 +50,7 @@ public class PagoService {
             throw new IllegalArgumentException("Debe elegir un método de pago válido.");
         }
 
-        //En SINPE el comprobante es obligatorio; en efectivo no aplica
+        //En metodo SINPE el comprobante es obligatorio
         String comprobante = numeroComprobante == null ? null : numeroComprobante.trim();
         if ("SINPE".equals(metodoNormalizado)) {
             if (comprobante == null || comprobante.isEmpty()) {
@@ -71,14 +73,13 @@ public class PagoService {
         pago.setFechaReporte(LocalDateTime.now());
         Pago pagoGuardado = pagoRepository.save(pago);
 
-        //Cambiar el estado de la reserva (queda registrado en la bitacora)
+        //Cambiar el estado de la reserva
         reservaService.cambiarEstado(reserva.getId(), "PAGO_POR_VERIFICAR", usuario);
         return pagoGuardado;
     }
 
-    // ===================== Recepcion =====================
 
-    //Recepcion acepta el pago reportado: Pago APROBADO y reserva CONFIRMADA
+    //Recepcion acepta el pago reportado
     @Transactional
     public Pago aprobarPago(Long idReserva, Usuario usuario) {
         Pago pago = getPagoPorVerificar(idReserva);
@@ -90,8 +91,10 @@ public class PagoService {
         return pagoGuardado;
     }
 
-    //Recepcion rechaza el pago: Pago RECHAZADO y la reserva vuelve a PENDIENTE_PAGO.
-    //Si la fecha limite ya paso, se le dan 24 horas mas para que el cliente pueda volver a pagar.
+    //Recepcion rechaza el pago
+    //Si la fecha limite ya paso, se le dan 24 horas mas para que el cliente pueda volver a pagar
+    //El estado de la reserva cambia a pago pendiente
+
     @Transactional
     public Pago rechazarPago(Long idReserva, Usuario usuario) {
         Pago pago = getPagoPorVerificar(idReserva);
@@ -108,8 +111,8 @@ public class PagoService {
         return pagoGuardado;
     }
 
-    //Pago recibido en el mostrador: queda APROBADO de una vez y la reserva pasa a CONFIRMADA.
-    //Recepcion lo puede registrar aunque la fecha limite haya pasado (es quien decide).
+    //Pago recibido en el mostrador: queda APROBADO de una vez y la reserva se confirma.
+
     @Transactional
     public Pago registrarPagoMostrador(Long idReserva, String metodo, String numeroComprobante, Usuario usuario) {
         Reserva reserva = reservaRepository.findById(idReserva)
@@ -150,7 +153,7 @@ public class PagoService {
         return pagoGuardado;
     }
 
-    //Ultimo pago POR_VERIFICAR de la reserva (el que recepcion debe revisar)
+    //Ultimo pago POR_VERIFICAR de la reserva, este el recepcionista lo verifica
     @Transactional(readOnly = true)
     public Optional<Pago> getUltimoPagoPorVerificar(Long idReserva) {
         return pagoRepository.findFirstByReserva_IdAndEstadoOrderByFechaReporteDesc(idReserva, "POR_VERIFICAR");

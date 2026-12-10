@@ -1,4 +1,4 @@
-<!-- Fragmento Registro (nuevo usuario) -->
+<!-- Fragmento de  Registro-->
 
 <div th:fragment="formRegistro" class="card-auth p-4 rounded-2 shadow-sm">
     <form th:action="@{/registro/crearUsuario}" th:object="${usuarioRegistro}" method="post">
@@ -22,7 +22,7 @@
 </div>
 
 
-<!-- Fragmento Activar cuenta (llega desde el enlace del correo) -->
+<!-- Fragmento Activar cuenta -->
 
 <div th:fragment="formActiva" class="card-auth p-4 rounded-2 shadow-sm">
     <form th:action="@{/registro/activar}" method="post">
@@ -71,7 +71,7 @@
 </div>
 
 
-<!-- Fragmento Salida (mensajes del proceso de registro) -->
+<!-- Fragmento Salida -->
 
 <div th:fragment="salida" class="card-auth p-4 rounded-2 shadow-sm text-center">
     <h4 class="mb-3 fw-semibold" style="color: #2D1A0E;" th:text="${titulo}">Registro</h4>

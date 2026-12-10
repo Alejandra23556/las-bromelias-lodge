@@ -20,11 +20,6 @@ import java.util.Locale;
 @Configuration
 public class ProjectConfig implements WebMvcConfigurer {
 
-//    @Override
-//    public void addViewControllers(ViewControllerRegistry registry) {
-//        registry.addViewController("/").setViewName("ejemplo2");
-//    }
-
     @Bean
     public SpringResourceTemplateResolver templateResolver_0() {
         SpringResourceTemplateResolver resolver = new SpringResourceTemplateResolver();
@@ -76,7 +71,6 @@ public class ProjectConfig implements WebMvcConfigurer {
         ResourceBundleMessageSource messageSource = new ResourceBundleMessageSource();
         messageSource.setBasename("messages");
         messageSource.setDefaultEncoding("UTF-8");
-        //Si falta una traducción usa messages.properties (español) y no el idioma del sistema operativo
         messageSource.setFallbackToSystemLocale(false);
         return messageSource;
     }

@@ -57,7 +57,7 @@
                 </div>
                 <div class="modal-footer admin-modal-footer">
                     <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-custom"><i class="bi bi-floppy me-2"></i>Guardar cabaña</button>
+                    <button type="submit" class="btn btn-custom">Guardar cabaña</button>
                 </div>
             </form>
         </div>
@@ -69,11 +69,10 @@
 <section th:fragment="listadoCabanas" class="admin-page container py-5">
     <div class="admin-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <h1 class="mb-1">Administrar cabañas</h1>
-            <p class="mb-0">Módulo de gestión de cabañas y precios</p>
+            <h1 class="mb-0">Administrar cabañas</h1>
         </div>
         <button type="button" class="btn btn-custom admin-primary-action" data-bs-toggle="modal" data-bs-target="#cabanaModal" data-mode="crear">
-            <i class="bi bi-plus-lg me-2"></i>Agregar cabaña
+            Agregar cabaña
         </button>
     </div>
 
@@ -82,7 +81,6 @@
     <div th:if="${errorCabana}" class="alert alert-danger" role="alert" th:text="${errorCabana}"></div>
 
     <div class="admin-summary mb-4">
-        <div class="admin-summary-icon"><i class="bi bi-house-door"></i></div>
         <div><span>Total de cabañas</span><strong th:text="${#lists.size(cabanas)}">0</strong></div>
     </div>
 
@@ -91,13 +89,10 @@
             <div>
                 <h2>Cabañas Registradas</h2>
             </div>
-            <span class="admin-count" th:text="${#lists.size(cabanas) + ' registros'}">0 registros</span>
         </div>
 
         <div th:if="${#lists.isEmpty(cabanas)}" class="admin-empty-state">
-            <i class="bi bi-house"></i>
-            <h3>Aún no hay cabañas</h3>
-            <p>Agrega la primera cabaña para que aparezca en este listado.</p>
+                        <h3>Aún no hay cabañas</h3>
         </div>
 
         <div th:if="${not #lists.isEmpty(cabanas)}" class="table-responsive">
@@ -119,7 +114,7 @@
                             <img th:if="${cabana.fotoUrl != null and !#strings.isEmpty(cabana.fotoUrl)}"
                                  th:src="${cabana.fotoUrl}" th:alt="${cabana.nombre}" class="admin-thumbnail">
                             <div th:unless="${cabana.fotoUrl != null and !#strings.isEmpty(cabana.fotoUrl)}" class="admin-thumbnail admin-thumbnail-placeholder">
-                                <i class="bi bi-image"></i>
+                                <span>Sin foto</span>
                             </div>
                             <div class="admin-record-primary">
                                 <strong th:text="${cabana.nombre}">Nombre de cabaña</strong>
@@ -127,7 +122,7 @@
                             </div>
                         </div>
                     </td>
-                    <td><span class="admin-capacity"><i class="bi bi-people me-1"></i><span th:text="${cabana.capacidad}">0</span></span></td>
+                    <td><span th:text="${cabana.capacidad}">0</span></td>
                     <td th:text="${cabana.numHabitaciones != null ? cabana.numHabitaciones : '—'}">0</td>
                     <td>
                         <div class="admin-price">₡<span th:text="${#numbers.formatDecimal(cabana.precioCrc, 1, 'COMMA', 2, 'POINT')}">0.00</span></div>
@@ -135,17 +130,17 @@
                     </td>
                     <td>
                         <span class="admin-status" th:classappend="${#strings.equalsIgnoreCase(cabana.estado, 'ACTIVA') ? 'is-active' : 'is-inactive'}">
-                            <span class="admin-status-dot"></span><span th:text="${cabana.estado}">ACTIVA</span>
+                            <span th:text="${#strings.capitalize(#strings.toLowerCase(cabana.estado))}">Activa</span>
                         </span>
                     </td>
                     <td class="text-end text-nowrap">
                         <button type="button" class="btn btn-sm btn-admin-edit me-1" data-bs-toggle="modal" data-bs-target="#cabanaModal" data-mode="editar"
                                 th:attr="data-id=${cabana.id},data-nombre=${cabana.nombre},data-descripcion=${cabana.descripcion},data-habitaciones=${cabana.numHabitaciones},data-camas=${cabana.descripcionCamas},data-capacidad=${cabana.capacidad},data-precio-crc=${cabana.precioCrc},data-precio-usd=${cabana.precioUsd},data-estado=${cabana.estado},data-foto=${cabana.fotoUrl}">
-                            <i class="bi bi-pencil-square me-sm-1"></i><span class="d-none d-lg-inline">Editar</span>
+                            Editar
                         </button>
                         <button type="button" class="btn btn-sm btn-admin-delete" data-bs-toggle="modal" data-bs-target="#eliminarCabanaModal"
                                 th:attr="data-id=${cabana.id},data-nombre=${cabana.nombre}">
-                            <i class="bi bi-trash me-sm-1"></i><span class="d-none d-lg-inline">Eliminar</span>
+                            Eliminar
                         </button>
                     </td>
                 </tr>
@@ -162,7 +157,7 @@
         <div class="modal-content admin-modal">
             <form th:action="@{/admin/cabanas/eliminar}" method="post">
                 <div class="modal-header admin-modal-header admin-modal-header-warning">
-                    <h2 class="modal-title fs-5" id="eliminarCabanaTitle"><i class="bi bi-exclamation-triangle me-2"></i>Confirmar eliminación</h2>
+                    <h2 class="modal-title fs-5" id="eliminarCabanaTitle">Confirmar eliminación</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
@@ -172,7 +167,7 @@
                 </div>
                 <div class="modal-footer admin-modal-footer">
                     <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-admin-delete"><i class="bi bi-trash me-2"></i>Eliminar</button>
+                    <button type="submit" class="btn btn-admin-delete">Eliminar</button>
                 </div>
             </form>
         </div>

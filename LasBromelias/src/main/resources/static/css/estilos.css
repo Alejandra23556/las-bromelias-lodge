@@ -113,8 +113,8 @@ body {
 
 .cabana-card-placeholder {
     background-color: #f1f3f5;
-    color: #4A2E1B;
-    font-size: 3rem;
+    color: #8C7B6B;
+    font-size: 0.95rem;
 }
 
 .reserva-form {
@@ -346,25 +346,13 @@ body {
 
 .admin-summary {
     display: inline-flex;
-    min-width: 220px;
+    min-width: 200px;
     align-items: center;
     gap: 0.9rem;
     padding: 1rem 1.3rem;
-    border: 1px solid #e9dfd1;
     border-radius: 0.9rem;
-    background: linear-gradient(135deg, #fff 0%, #f4eee4 100%);
-    box-shadow: 0 0.25rem 0.9rem rgba(45, 26, 14, 0.05);
-}
-
-.admin-summary-icon {
-    display: grid;
-    width: 2.7rem;
-    height: 2.7rem;
-    place-items: center;
-    border-radius: 0.8rem;
-    background-color: #e8dece;
-    color: var(--color-cafe-oscuro);
-    font-size: 1.3rem;
+    background-color: #fff;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
 }
 
 .admin-summary span,
@@ -456,13 +444,12 @@ body {
     object-fit: cover;
 }
 
-.admin-thumbnail-placeholder,
-.admin-avatar {
+.admin-thumbnail-placeholder {
     display: grid;
     place-items: center;
     background-color: #f0e9df;
     color: #795e42;
-    font-size: 1.25rem;
+    font-size: 0.7rem;
 }
 
 .admin-record-primary strong,
@@ -496,10 +483,9 @@ body {
     display: inline-block;
     padding: 0.5rem 1rem;
     border-radius: 50rem;
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: 0.8rem;
+    font-weight: 600;
     line-height: 1;
-    text-transform: uppercase;
     white-space: nowrap;
 }
 
@@ -638,13 +624,6 @@ body {
     border: 1px solid #e8dfd4;
     border-radius: 0.75rem;
     object-fit: cover;
-}
-
-.admin-avatar {
-    width: 2.8rem;
-    height: 2.8rem;
-    flex: 0 0 auto;
-    border-radius: 50%;
 }
 
 .admin-role-list,
@@ -954,4 +933,9 @@ body {
 
 .recepcion-table tbody td:last-child {
     padding-right: 1.5rem;
+}
+
+/* El numero dentro de "Cuenta #1" va en la misma linea */
+.admin-record-primary span span {
+    display: inline;
 }

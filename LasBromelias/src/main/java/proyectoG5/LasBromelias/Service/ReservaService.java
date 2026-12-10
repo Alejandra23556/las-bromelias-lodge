@@ -42,7 +42,7 @@ public class ReservaService {
         return reservaRepository.findAll();
     }
 
-    //Obtener las reservas del usuario que inició sesión
+    //Obtener las reservas del usuario que inicio sesión
     @Transactional(readOnly = true)
     public List<Reserva> getReservasPorUsuario(String username) {
         return reservaRepository.findByUsuario_UsernameOrderByFechaCreacionDesc(username);
@@ -54,7 +54,7 @@ public class ReservaService {
         return reservaRepository.findById(idReserva);
     }
 
-    //Obtener una reserva solo si pertenece al usuario indicado (para que nadie vea reservas ajenas)
+    //Obtener una reserva solo si pertenece al usuario que inicio sesion
     @Transactional(readOnly = true)
     public Optional<Reserva> getReservaDeUsuario(Long idReserva, String username) {
         if (idReserva == null || username == null) {
@@ -75,18 +75,20 @@ public class ReservaService {
         return ChronoUnit.DAYS.between(reserva.getFechaEntrada(), reserva.getFechaSalida());
     }
 
-    //Total solo de la cabaña (precio por noche aplicado x noches)
+    //Total solo de la cabaña
     public BigDecimal getTotalCabana(Reserva reserva) {
         return reserva.getPrecioNocheAplicado().multiply(BigDecimal.valueOf(getNoches(reserva)));
     }
 
-    //Obtener reservas segun su estado usando parametros
+    //Obtener reservas segun su estado, aca utilicé parametros
+
     @Transactional(readOnly = true)
     public List<Reserva> getReservasPorEstado(String estado) {
         return reservaRepository.findByEstadoOrderByFechaEntradaAsc(estado);
     }
 
     //Validar si la cabaña esta disponible en la fecha solicitada
+
     @Transactional(readOnly = true)
     public boolean estaDisponible(Long idCabana, java.time.LocalDate entrada, java.time.LocalDate salida) {
 
@@ -118,7 +120,8 @@ public class ReservaService {
         if (reserva.getCantidadHuespedes() == null || reserva.getCantidadHuespedes() <= 0) {
             throw new IllegalArgumentException("La cantidad de huéspedes debe ser mayor a cero.");
         }
-        //Nombre de la persona que se hospeda (obligatorio, tambien en reservas manuales de recepcion)
+
+        //Nombre de la persona que se hospeda
         String nombreHuesped = reserva.getNombreHuesped() == null ? "" : reserva.getNombreHuesped().trim();
         if (nombreHuesped.isEmpty()) {
             throw new IllegalArgumentException("Debe indicar el nombre de la persona que se hospeda.");
@@ -139,7 +142,7 @@ public class ReservaService {
             throw new IllegalArgumentException("El cliente está inactivo.");
         }
 
-        //Validar que la cabaña exista y que cumpla validaciones(Utilizando el mismo tipo de estructura anterior)
+        //Validar que la cabaña exista y que cumpla validaciones
         Optional<Cabaña> resultadoCabana = cabanaRepository.findById(reserva.getCabana().getId());
         if (!resultadoCabana.isPresent()) {
             throw new IllegalArgumentException("La cabaña no existe.");
@@ -365,9 +368,9 @@ public class ReservaService {
         return cambiarEstado(idReserva, "CANCELADA", usuario);
     }
 
-    // ===================== Recepcion =====================
 
-    //Reservas para la tabla de recepcion, filtradas por estado y por rango de fechas (ambos opcionales)
+    //Reservas para la tabla de recepcion, utilizando filtros por estado y por rango de fechas
+
     @Transactional(readOnly = true)
     public List<Reserva> getReservasRecepcion(String filtro, LocalDate desde, LocalDate hasta) {
         List<Reserva> reservas;
@@ -413,7 +416,7 @@ public class ReservaService {
                 && reserva.getFechaLimitePago().isBefore(LocalDateTime.now());
     }
 
-    //Check-in: la reserva confirmada pasa a EN_CURSO (no antes del dia de entrada)
+    //Check-in: la reserva confirmada pasa a EN_CURSO, solo el dia real del check in
     @Transactional
     public Reserva checkIn(Long idReserva, Usuario usuario) {
         Reserva reserva = reservaRepository.findById(idReserva)
@@ -427,7 +430,8 @@ public class ReservaService {
         return cambiarEstado(idReserva, "EN_CURSO", usuario);
     }
 
-    //Check-out: la estadia en curso pasa a FINALIZADA (libera la cabaña)
+    //Check-out: la estadia en curso pasa a FINALIZADA
+
     @Transactional
     public Reserva checkOut(Long idReserva, Usuario usuario) {
         Reserva reserva = reservaRepository.findById(idReserva)
@@ -445,6 +449,7 @@ public class ReservaService {
     }
 
     //Metodo para validar cambios de estado
+
     private boolean transicionPermitida(String anterior, String nuevo) {
         if (anterior == null || anterior.equals(nuevo)) {
             return false;

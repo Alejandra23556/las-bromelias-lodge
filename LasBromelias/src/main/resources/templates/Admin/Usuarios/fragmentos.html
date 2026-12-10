@@ -28,7 +28,6 @@
                         <div class="col-md-6">
                             <label for="usuarioPassword" class="form-label">Contraseña</label>
                             <input id="usuarioPassword" name="password" type="password" class="form-control" minlength="8" autocomplete="new-password">
-                            <div class="form-text" id="usuarioPasswordHelp">La contraseña se guardará codificada.</div>
                         </div>
                         <div class="col-12" id="usuarioEstadoWrap">
                             <input type="hidden" name="_activo" value="on">
@@ -53,7 +52,7 @@
                 </div>
                 <div class="modal-footer admin-modal-footer">
                     <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-custom"><i class="bi bi-floppy me-2"></i>Guardar usuario</button>
+                    <button type="submit" class="btn btn-custom">Guardar usuario</button>
                 </div>
             </form>
         </div>
@@ -65,11 +64,10 @@
 <section th:fragment="listadoUsuarios" class="admin-page container py-5">
     <div class="admin-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <h1 class="mb-1">Administrar usuarios</h1>
-            <p class="mb-0">Módulo de gestión de usuarios y roles</p>
+            <h1 class="mb-0">Administrar usuarios</h1>
         </div>
         <button type="button" class="btn btn-custom admin-primary-action" data-bs-toggle="modal" data-bs-target="#usuarioModal" data-mode="crear">
-            <i class="bi bi-person-plus me-2"></i>Agregar usuario
+            Agregar usuario
         </button>
     </div>
 
@@ -78,7 +76,6 @@
     <div th:if="${errorUsuario}" class="alert alert-danger" role="alert" th:text="${errorUsuario}"></div>
 
     <div class="admin-summary mb-4">
-        <div class="admin-summary-icon"><i class="bi bi-people"></i></div>
         <div><span th:text="${activo ? 'Usuarios activos' : 'Usuarios registrados'}">Usuarios registrados</span><strong th:text="${#lists.size(usuarios)}">0</strong></div>
     </div>
 
@@ -94,9 +91,7 @@
         </div>
 
         <div th:if="${#lists.isEmpty(usuarios)}" class="admin-empty-state">
-            <i class="bi bi-person-lines-fill"></i>
-            <h3>No hay usuarios para mostrar</h3>
-            <p>Prueba otro filtro o agrega una nueva cuenta.</p>
+                        <h3>No hay usuarios para mostrar</h3>
         </div>
 
         <div th:if="${not #lists.isEmpty(usuarios)}" class="table-responsive">
@@ -114,10 +109,7 @@
                 <tbody>
                 <tr th:each="usuario : ${usuarios}">
                     <td>
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="admin-avatar"><i class="bi bi-person-fill"></i></div>
-                            <div class="admin-record-primary"><strong th:text="${usuario.username}">usuario</strong><span>Cuenta #<span th:text="${usuario.id}">0</span></span></div>
-                        </div>
+                        <div class="admin-record-primary"><strong th:text="${usuario.username}">usuario</strong><span>Cuenta #<span th:text="${usuario.id}">0</span></span></div>
                     </td>
                     <td th:text="${usuario.correo}">correo</td>
                     <td th:text="${usuario.telefono != null and !#strings.isEmpty(usuario.telefono) ? usuario.telefono : '—'}">—</td>
@@ -134,11 +126,11 @@
                     <td class="text-end text-nowrap">
                         <button type="button" class="btn btn-sm btn-admin-edit me-1" data-bs-toggle="modal" data-bs-target="#usuarioModal" data-mode="editar"
                                 th:attr="data-id=${usuario.id},data-username=${usuario.username},data-correo=${usuario.correo},data-telefono=${usuario.telefono},data-activo=${usuario.activo},data-roles-ids=${rolesPorUsuario[usuario.id]}">
-                            <i class="bi bi-pencil-square me-sm-1"></i><span class="d-none d-lg-inline">Editar</span>
+                            Editar
                         </button>
                         <button th:if="${usuario.activo}" type="button" class="btn btn-sm btn-admin-delete" data-bs-toggle="modal" data-bs-target="#eliminarUsuarioModal"
                                 th:attr="data-id=${usuario.id},data-username=${usuario.username}">
-                            <i class="bi bi-person-dash me-sm-1"></i><span class="d-none d-lg-inline">Desactivar</span>
+                            Desactivar
                         </button>
                     </td>
                 </tr>
@@ -155,7 +147,7 @@
         <div class="modal-content admin-modal">
             <form th:action="@{/admin/usuarios/eliminar}" method="post">
                 <div class="modal-header admin-modal-header admin-modal-header-warning">
-                    <h2 class="modal-title fs-5" id="eliminarUsuarioTitle"><i class="bi bi-exclamation-triangle me-2"></i>Desactivar cuenta</h2>
+                    <h2 class="modal-title fs-5" id="eliminarUsuarioTitle">Desactivar cuenta</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">

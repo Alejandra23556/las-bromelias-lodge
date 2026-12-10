@@ -10,16 +10,14 @@
                 <label for="fechaEntrada" class="form-label fw-semibold">Llegada</label>
                 <div class="input-group">
                     <input type="date" id="fechaEntrada" name="fechaEntrada"
-                           class="form-control rounded-start-1" placeholder="Fecha/example" required>
-                    <span class="input-group-text bg-white"><i class="bi bi-calendar-event"></i></span>
+                           class="form-control rounded-1" required>
                 </div>
             </div>
             <div class="col-md-6">
                 <label for="fechaSalida" class="form-label fw-semibold">Salida</label>
                 <div class="input-group">
                     <input type="date" id="fechaSalida" name="fechaSalida"
-                           class="form-control rounded-start-1" placeholder="Fecha/example" required>
-                    <span class="input-group-text bg-white"><i class="bi bi-calendar-event"></i></span>
+                           class="form-control rounded-1" required>
                 </div>
             </div>
         </div>
@@ -31,7 +29,6 @@
                        th:id="|cabana${cabana.id}|" th:value="${cabana.id}" required>
                 <label class="reserva-cabana-option d-flex align-items-center gap-3 p-3 h-100"
                        th:for="|cabana${cabana.id}|">
-                    <i class="bi bi-house-door fs-3" style="color: #4A2E1B;"></i>
                     <span>
                         <span class="d-block fw-bold" th:text="${cabana.nombre}">Cabaña #1</span>
                         <span class="small text-muted" th:text="${cabana.descripcion}">Example</span>
@@ -61,7 +58,7 @@
 </div>
 
 
-<!-- Fragmento de detalle de una reserva (servicios extra, total, pagar y cancelar) -->
+<!-- Fragmento de detalle de una reserva -->
 
 <section th:fragment="detalleReserva" class="container py-5 detalle-reserva"
          th:with="formato='WHITESPACE'">
@@ -83,6 +80,7 @@
     </div>
 
     <!-- Tarjeta de la cabaña -->
+
     <div class="detalle-card p-4 mb-2">
         <h4 class="mb-3" th:text="${reserva.cabana.nombre}">Cabaña #1</h4>
         <p class="mb-1">Huésped <span class="fw-semibold" th:text="${reserva.nombreHuesped}">Nombre</span></p>
@@ -91,7 +89,7 @@
         <p class="mb-1"><span th:text="${noches}">3</span> Noches</p>
         <p class="mb-3"><span th:text="${reserva.cantidadHuespedes}">2</span> Huéspedes</p>
 
-        <!-- Desglose: cabaña + servicios extra -->
+
         <div class="small">
             <div class="d-flex justify-content-between">
                 <span>Cabaña (<span th:text="${noches}">3</span> &times;
@@ -116,10 +114,10 @@
         <strong th:text="${#temporals.format(reserva.fechaLimitePago, 'dd/MM/yyyy HH:mm')}">01/01/2026 12:00</strong>
     </p>
 
-    <!-- Servicios extra -->
+
     <h4 class="detalle-subtitulo mt-4 mb-3">Servicios Extra</h4>
 
-    <!-- Editable: solo mientras la reserva esté pendiente de pago -->
+
     <form th:if="${pendientePago}" th:action="@{/cliente/reservas/{id}/servicios(id=${reserva.id})}" method="post" class="mb-4">
         <p th:if="${#lists.isEmpty(serviciosDisponibles)}" class="text-muted">No hay servicios extra disponibles por ahora.</p>
 
@@ -144,7 +142,7 @@
 
         <div class="text-end mt-3" th:unless="${#lists.isEmpty(serviciosDisponibles)}">
             <button type="submit" class="btn btn-outline-custom rounded-2 px-4">
-                <i class="bi bi-check2 me-1"></i>Guardar servicios
+                Guardar servicios
             </button>
         </div>
     </form>
@@ -153,38 +151,36 @@
         <p th:if="${#lists.isEmpty(servicios)}" class="text-muted">Esta reserva no tiene servicios extra.</p>
         <ul th:unless="${#lists.isEmpty(servicios)}" class="list-unstyled mb-0">
             <li th:each="d : ${servicios}" class="py-1">
-                <i class="bi bi-check-square-fill me-2"></i>
                 <span th:text="${d.servicio.nombre}">Leña Extra</span> &times; <span th:text="${d.cantidad}">1</span>
             </li>
         </ul>
     </div>
 
     <div th:if="${reserva.estado == 'PAGO_POR_VERIFICAR'}" class="alert border-0 shadow-sm rounded-3" style="background-color: #ECE6DA; color: #4A2E1B;">
-        <i class="bi bi-hourglass-split me-2"></i>
-        Tu pago está en revisión. Te confirmaremos la reserva cuando recepción lo verifique.
+        Pago en revisión por recepción.
         <div th:unless="${#lists.isEmpty(pagos)}" class="small mt-2">
             Método: <strong th:text="${pagos[0].metodo}">SINPE</strong>
-            <span th:if="${pagos[0].numeroComprobante}"> · Comprobante: <strong th:text="${pagos[0].numeroComprobante}">123</strong></span>
+            <span th:if="${pagos[0].numeroComprobante}">, comprobante: <strong th:text="${pagos[0].numeroComprobante}">123</strong></span>
         </div>
     </div>
 
     <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mt-4">
         <a th:href="@{/cliente/inicio}" class="btn btn-outline-custom rounded-2 px-4">
-            <i class="bi bi-arrow-left me-1"></i>Mis reservas
+            Mis reservas
         </a>
         <div th:if="${pendientePago}" class="d-flex flex-column flex-sm-row gap-2">
             <button type="button" class="btn btn-outline-danger rounded-2 px-4" data-bs-toggle="modal" data-bs-target="#modalCancelar">
                 Cancelar reserva
             </button>
             <button type="button" class="btn btn-custom rounded-2 px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalPago">
-                <i class="bi bi-credit-card me-1"></i>Pagar reserva
+                Pagar reserva
             </button>
         </div>
     </div>
 </section>
 
 
-<!-- Fragmento: ventana modal "Detalle de Pago" -->
+<!-- Fragmento ventana modal "Detalle de Pago" para realizar el pago -->
 
 <div th:fragment="modalPago" th:if="${pendientePago}">
     <div class="modal fade modal-pago" id="modalPago" tabindex="-1" aria-labelledby="tituloModalPago" aria-hidden="true">
@@ -215,18 +211,12 @@
                     <h5 class="mb-3">Ingrese los Datos</h5>
 
                     <div class="datos-pago datos-sinpe">
-                        <p class="small text-muted mb-2">
-                            Realiza un SINPE Móvil por el monto total y escribe aquí el número de comprobante.
-                        </p>
                         <input type="text" name="numeroComprobante" maxlength="50"
                                class="form-control input-pago py-2" placeholder="Número de Comprobante">
                     </div>
 
                     <div class="datos-pago datos-efectivo">
-                        <p class="small text-muted mb-0">
-                            Pagarás en efectivo en la recepción del lodge. Tu reserva quedará en revisión
-                            hasta que recepción registre el pago.
-                        </p>
+                        <p class="mb-0">El pago se realiza en la recepción del lodge.</p>
                     </div>
 
                     <div class="text-center mt-4">
@@ -244,15 +234,14 @@
 </div>
 
 
-<!-- Fragmento: ventana modal para confirmar la cancelación -->
+<!-- Ventana modal para confirmar la cancelación -->
 
 <div th:fragment="modalCancelar" th:if="${pendientePago}">
     <div class="modal fade modal-pago" id="modalCancelar" tabindex="-1" aria-labelledby="tituloModalCancelar" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content p-3 p-md-4 text-center">
                 <h3 id="tituloModalCancelar" class="mb-3">Cancelar reserva</h3>
-                <p>¿Seguro que deseas cancelar la reserva <strong th:text="${reserva.codigo}">RES</strong>?
-                    Esta acción no se puede deshacer.</p>
+                <p>¿Seguro que deseas cancelar la reserva <strong th:text="${reserva.codigo}">RES</strong>?</p>
                 <form th:action="@{/cliente/reservas/{id}/cancelar(id=${reserva.id})}" method="post"
                       class="d-flex justify-content-center gap-2 mt-3">
                     <button type="button" class="btn btn-outline-custom rounded-2 px-4" data-bs-dismiss="modal">Volver</button>

@@ -1,6 +1,6 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
-<!-- Campos ocultos para que, despues de cada accion, la tabla vuelva con los mismos filtros -->
+<!-- Campos ocultos para que despues de cada accion la tabla vuelva con los mismos filtros -->
 
 <th:block th:fragment="filtrosOcultos">
     <input type="hidden" name="filtro" th:value="${filtro}">
@@ -14,12 +14,14 @@
 <section th:fragment="listadoReservas" class="admin-page container py-5">
     <div class="admin-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <h1 class="mb-1">Recepción</h1>
-            <p class="mb-0">Gestión de reservas, pagos, check-in y check-out</p>
+            <h1 class="mb-0">Recepción</h1>
         </div>
-        <button type="button" class="btn btn-custom admin-primary-action" data-bs-toggle="modal" data-bs-target="#reservaManualModal">
-            <i class="bi bi-calendar-plus me-2"></i>Nueva reserva
-        </button>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-custom admin-primary-action" th:href="@{/recepcion/bitacora}">Ver bitácora</a>
+            <button type="button" class="btn btn-custom admin-primary-action" data-bs-toggle="modal" data-bs-target="#reservaManualModal">
+                Nueva reserva
+            </button>
+        </div>
     </div>
 
     <div th:if="${mensajeRecepcion}" class="alert admin-alert-success" role="status" th:text="${mensajeRecepcion}"></div>
@@ -27,34 +29,33 @@
 
     <div class="d-flex flex-wrap gap-3 mb-4">
         <div class="admin-summary">
-            <div class="admin-summary-icon"><i class="bi bi-journal-bookmark"></i></div>
             <div><span>Reservas en la tabla</span><strong th:text="${#lists.size(reservas)}">0</strong></div>
         </div>
         <a class="admin-summary text-decoration-none" th:href="@{/recepcion/reservas(filtro='verificar')}">
-            <div class="admin-summary-icon"><i class="bi bi-cash-coin"></i></div>
             <div><span>Pagos por verificar</span><strong th:text="${pagosPendientes}">0</strong></div>
         </a>
     </div>
 
     <div class="admin-table-card">
-        <div class="admin-table-heading admin-users-heading flex-wrap">
+        <div class="admin-table-heading">
             <div>
                 <h2>Reservas</h2>
             </div>
-            <div class="btn-group btn-group-sm flex-wrap" role="group" aria-label="Filtrar reservas">
-                <a class="btn" th:classappend="${filtro == 'todas' ? 'is-selected' : ''}" th:href="@{/recepcion/reservas(desde=${desde},hasta=${hasta})}">Todas</a>
-                <a class="btn" th:classappend="${filtro == 'verificar' ? 'is-selected' : ''}" th:href="@{/recepcion/reservas(filtro='verificar',desde=${desde},hasta=${hasta})}">Por verificar</a>
-                <a class="btn" th:classappend="${filtro == 'pendientes' ? 'is-selected' : ''}" th:href="@{/recepcion/reservas(filtro='pendientes',desde=${desde},hasta=${hasta})}">Pendientes</a>
-                <a class="btn" th:classappend="${filtro == 'vencidas' ? 'is-selected' : ''}" th:href="@{/recepcion/reservas(filtro='vencidas',desde=${desde},hasta=${hasta})}">Vencidas</a>
-                <a class="btn" th:classappend="${filtro == 'confirmadas' ? 'is-selected' : ''}" th:href="@{/recepcion/reservas(filtro='confirmadas',desde=${desde},hasta=${hasta})}">Confirmadas</a>
-                <a class="btn" th:classappend="${filtro == 'en_curso' ? 'is-selected' : ''}" th:href="@{/recepcion/reservas(filtro='en_curso',desde=${desde},hasta=${hasta})}">En curso</a>
-                <a class="btn" th:classappend="${filtro == 'finalizadas' ? 'is-selected' : ''}" th:href="@{/recepcion/reservas(filtro='finalizadas',desde=${desde},hasta=${hasta})}">Historial</a>
-            </div>
         </div>
 
-        <!-- Filtro por fechas: muestra las reservas que tienen estadia dentro del rango -->
         <form th:action="@{/recepcion/reservas}" method="get" class="recepcion-fechas d-flex flex-wrap align-items-end gap-2">
-            <input type="hidden" name="filtro" th:value="${filtro}">
+            <div>
+                <label for="filtroEstado" class="form-label small mb-1">Estado</label>
+                <select id="filtroEstado" name="filtro" class="form-select form-select-sm">
+                    <option value="todas" th:selected="${filtro == 'todas'}">Todas</option>
+                    <option value="verificar" th:selected="${filtro == 'verificar'}">Pago por verificar</option>
+                    <option value="pendientes" th:selected="${filtro == 'pendientes'}">Pendientes de pago</option>
+                    <option value="vencidas" th:selected="${filtro == 'vencidas'}">Vencidas</option>
+                    <option value="confirmadas" th:selected="${filtro == 'confirmadas'}">Confirmadas</option>
+                    <option value="en_curso" th:selected="${filtro == 'en_curso'}">En curso</option>
+                    <option value="finalizadas" th:selected="${filtro == 'finalizadas'}">Finalizadas y canceladas</option>
+                </select>
+            </div>
             <div>
                 <label for="filtroDesde" class="form-label small mb-1">Desde</label>
                 <input type="date" id="filtroDesde" name="desde" class="form-control form-control-sm" th:value="${desde}">
@@ -63,15 +64,13 @@
                 <label for="filtroHasta" class="form-label small mb-1">Hasta</label>
                 <input type="date" id="filtroHasta" name="hasta" class="form-control form-control-sm" th:value="${hasta}">
             </div>
-            <button type="submit" class="btn btn-sm btn-custom"><i class="bi bi-funnel me-1"></i>Filtrar</button>
+            <button type="submit" class="btn btn-sm btn-custom">Filtrar</button>
             <a class="btn btn-sm btn-outline-custom" th:href="@{/recepcion/reservas(filtro=${filtro},desde=${hoy},hasta=${hoy})}">Hoy</a>
-            <a th:if="${desde != null or hasta != null}" class="btn btn-sm btn-link custom-link" th:href="@{/recepcion/reservas(filtro=${filtro})}">Quitar fechas</a>
+            <a th:if="${desde != null or hasta != null or filtro != 'todas'}" class="btn btn-sm btn-link custom-link" th:href="@{/recepcion/reservas}">Limpiar</a>
         </form>
 
         <div th:if="${#lists.isEmpty(reservas)}" class="admin-empty-state">
-            <i class="bi bi-calendar-x"></i>
-            <h3>No hay reservas para mostrar</h3>
-            <p>Prueba otro filtro o crea una nueva reserva.</p>
+                        <h3>No hay reservas para mostrar</h3>
         </div>
 
         <div th:if="${not #lists.isEmpty(reservas)}" class="table-responsive">
@@ -90,13 +89,10 @@
                 <tbody>
                 <tr th:each="reserva : ${reservas}">
                     <td>
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="admin-avatar"><i class="bi bi-calendar2-check"></i></div>
-                            <div class="admin-record-primary">
+                        <div class="admin-record-primary">
                                 <strong th:text="${reserva.codigo}">RES-#1</strong>
-                                <span th:text="${reserva.origen == 'MANUAL' ? 'Manual · ' : 'Web · '} + ${reserva.usuario.username}">Web · cliente</span>
+                                <span th:text="${reserva.origen == 'MANUAL' ? 'Manual' : 'Web'} + ' (' + ${reserva.usuario.username} + ')'">Web (cliente)</span>
                             </div>
-                        </div>
                     </td>
                     <td>
                         <span th:text="${reserva.nombreHuesped}">Nombre</span>
@@ -125,14 +121,17 @@
                                        : (reserva.estado == 'CANCELADA' ? 'Cancelada' : 'Finalizada')))))}">Estado</span>
                     </td>
                     <td class="text-end text-nowrap">
-                        <!-- Pendiente de pago: registrar pago en mostrador -->
+
+                        <!-- Registrar pago en recepcion-->
+
                         <button th:if="${reserva.estado == 'PENDIENTE_PAGO'}" type="button" class="btn btn-sm btn-admin-edit me-1"
                                 data-bs-toggle="modal" data-bs-target="#pagoMostradorModal"
                                 th:attr="data-action=@{/recepcion/reservas/{id}/pago-mostrador(id=${reserva.id})},data-codigo=${reserva.codigo},data-huesped=${reserva.nombreHuesped},data-monto=${#numbers.formatDecimal(reserva.total, 1, 'WHITESPACE', 2, 'COMMA')} + ' ' + ${reserva.moneda}">
-                            <i class="bi bi-cash me-sm-1"></i><span class="d-none d-lg-inline">Registrar pago</span>
+                            Registrar pago
                         </button>
 
-                        <!-- Pago por verificar: ver comprobante y aceptar o rechazar -->
+                        <!-- Ver comprobante y aceptar o rechazar -->
+
                         <button th:if="${reserva.estado == 'PAGO_POR_VERIFICAR'}" type="button" class="btn btn-sm btn-admin-edit me-1"
                                 data-bs-toggle="modal" data-bs-target="#verificarPagoModal"
                                 th:with="pago=${pagosPorVerificar[reserva.id]}"
@@ -141,32 +140,35 @@
                                          data-metodo=${pago != null ? pago.metodo : '—'},
                                          data-comprobante=${pago != null and pago.numeroComprobante != null ? pago.numeroComprobante : '—'},
                                          data-fecha=${pago != null ? #temporals.format(pago.fechaReporte, 'dd/MM/yyyy HH:mm') : '—'}">
-                            <i class="bi bi-receipt me-sm-1"></i><span class="d-none d-lg-inline">Verificar pago</span>
+                            Verificar pago
                         </button>
 
-                        <!-- Confirmada: check-in -->
+                        <!-- Check in -->
+
                         <button th:if="${reserva.estado == 'CONFIRMADA'}" type="button" class="btn btn-sm btn-custom me-1"
                                 data-bs-toggle="modal" data-bs-target="#accionReservaModal"
                                 th:attr="data-action=@{/recepcion/reservas/{id}/checkin(id=${reserva.id})},data-titulo='Registrar check-in',
                                          data-texto='¿Registrar la llegada de ' + ${reserva.nombreHuesped} + ' (' + ${reserva.codigo} + ')?',data-boton='Check-in',data-peligro='false'">
-                            <i class="bi bi-box-arrow-in-right me-sm-1"></i><span class="d-none d-lg-inline">Check-in</span>
+                            Check-in
                         </button>
 
-                        <!-- En curso: check-out -->
+                        <!-- Check-out -->
+
                         <button th:if="${reserva.estado == 'EN_CURSO'}" type="button" class="btn btn-sm btn-custom me-1"
                                 data-bs-toggle="modal" data-bs-target="#accionReservaModal"
                                 th:attr="data-action=@{/recepcion/reservas/{id}/checkout(id=${reserva.id})},data-titulo='Registrar check-out',
                                          data-texto='¿Registrar la salida de ' + ${reserva.nombreHuesped} + ' (' + ${reserva.codigo} + ')?',data-boton='Check-out',data-peligro='false'">
-                            <i class="bi bi-box-arrow-right me-sm-1"></i><span class="d-none d-lg-inline">Check-out</span>
+                            Check-out
                         </button>
 
-                        <!-- Cancelar: mientras el huesped no haya llegado -->
+                        <!-- Cancelacion de reservas-->
+
                         <button th:if="${reserva.estado == 'PENDIENTE_PAGO' or reserva.estado == 'PAGO_POR_VERIFICAR' or reserva.estado == 'CONFIRMADA'}"
                                 type="button" class="btn btn-sm btn-admin-delete"
                                 data-bs-toggle="modal" data-bs-target="#accionReservaModal"
                                 th:attr="data-action=@{/recepcion/reservas/{id}/cancelar(id=${reserva.id})},data-titulo='Cancelar reserva',
                                          data-texto='¿Deseas cancelar la reserva ' + ${reserva.codigo} + ' de ' + ${reserva.nombreHuesped} + '? Las fechas de la cabaña quedarán libres.',data-boton='Cancelar reserva',data-peligro='true'">
-                            <i class="bi bi-x-circle me-sm-1"></i><span class="d-none d-lg-inline">Cancelar</span>
+                            Cancelar
                         </button>
 
                         <span th:if="${reserva.estado == 'FINALIZADA' or reserva.estado == 'CANCELADA'}" class="text-muted small">—</span>
@@ -230,14 +232,11 @@
                                 <option value="USD" th:selected="${datos != null and datos['moneda'] == 'USD'}">Dólares (USD)</option>
                             </select>
                         </div>
-                        <div class="col-12">
-                            <p class="form-text mb-0">La reserva se crea pendiente de pago, a tu nombre y con origen manual. Luego puedes registrar el pago desde la tabla.</p>
-                        </div>
                     </div>
                 </div>
                 <div class="modal-footer admin-modal-footer">
                     <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-custom"><i class="bi bi-floppy me-2"></i>Guardar reserva</button>
+                    <button type="submit" class="btn btn-custom">Guardar reserva</button>
                 </div>
             </form>
         </div>
@@ -265,11 +264,10 @@
                         <dt class="col-5">Monto</dt><dd class="col-7 fw-bold" data-campo="monto"></dd>
                         <dt class="col-5">Reportado</dt><dd class="col-7 mb-0" data-campo="fecha"></dd>
                     </dl>
-                    <p class="small text-muted mt-3 mb-0">Revisa que el SINPE haya ingresado o que recibiste el efectivo antes de aceptar.</p>
                 </div>
                 <div class="modal-footer admin-modal-footer">
                     <button type="submit" name="decision" value="rechazar" class="btn btn-admin-delete">Rechazar</button>
-                    <button type="submit" name="decision" value="aprobar" class="btn btn-custom"><i class="bi bi-check2-circle me-2"></i>Aceptar pago</button>
+                    <button type="submit" name="decision" value="aprobar" class="btn btn-custom">Aceptar pago</button>
                 </div>
             </form>
         </div>
@@ -307,11 +305,10 @@
                             <input id="mostradorComprobante" name="numeroComprobante" type="text" class="form-control" maxlength="50">
                         </div>
                     </div>
-                    <p class="small text-muted mt-3 mb-0">El pago queda aprobado y la reserva pasa a confirmada.</p>
                 </div>
                 <div class="modal-footer admin-modal-footer">
                     <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-custom"><i class="bi bi-cash-coin me-2"></i>Registrar pago</button>
+                    <button type="submit" class="btn btn-custom">Registrar pago</button>
                 </div>
             </form>
         </div>
@@ -326,7 +323,7 @@
         <div class="modal-content admin-modal">
             <form id="accionReservaForm" th:action="@{/recepcion/reservas}" method="post">
                 <div class="modal-header admin-modal-header admin-modal-header-warning">
-                    <h2 class="modal-title fs-5" id="accionReservaTitle"><i class="bi bi-exclamation-triangle me-2"></i><span>Confirmar</span></h2>
+                    <h2 class="modal-title fs-5" id="accionReservaTitle"><span>Confirmar</span></h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
@@ -338,6 +335,47 @@
                     <button type="submit" id="accionReservaBoton" class="btn btn-custom">Confirmar</button>
                 </div>
             </form>
+        </div>
+    </div>
+</section>
+
+
+<!-- Tabla de bitacora -->
+
+<section th:fragment="bitacoraReservas" class="admin-page container py-5">
+    <div class="admin-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h1 class="mb-0">Bitácora de reservas</h1>
+        </div>
+        <a class="btn btn-outline-custom admin-primary-action" th:href="@{/recepcion/reservas}">Volver a recepción</a>
+    </div>
+
+    <div class="admin-table-card">
+        <div th:if="${#lists.isEmpty(bitacoras)}" class="admin-empty-state">
+            <h3>No hay registros en la bitácora</h3>
+        </div>
+
+        <div th:if="${not #lists.isEmpty(bitacoras)}" class="table-responsive">
+            <table class="table admin-table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th scope="col">Fecha y hora</th>
+                    <th scope="col">Reserva</th>
+                    <th scope="col">Estado anterior</th>
+                    <th scope="col">Estado nuevo</th>
+                    <th scope="col">Usuario</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="registro : ${bitacoras}">
+                    <td th:text="${#temporals.format(registro.fechaHora, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+                    <td th:text="${registro.reserva.codigo}">RES-0001</td>
+                    <td th:text="${registro.estadoAnterior != null ? registro.estadoAnterior : '—'}">—</td>
+                    <td th:text="${registro.estadoNuevo}">PENDIENTE_PAGO</td>
+                    <td th:text="${registro.usuario != null ? registro.usuario.username : '—'}">—</td>
+                </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 </section>

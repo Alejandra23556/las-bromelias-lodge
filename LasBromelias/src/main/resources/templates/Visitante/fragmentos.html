@@ -3,7 +3,6 @@
 <section th:fragment="tarjetasCabanas" id="cabanas" class="container py-5">
     <div class="text-center mb-5">
         <h2 class="fw-bold" style="color: #2D1A0E;">Nuestras cabañas</h2>
-        <p class="text-muted mb-0">Conoce las opciones disponibles para tu estadía.</p>
     </div>
 
   <!-- Mensaje que aparecera en caso de que no hayan cabañas-->
@@ -22,28 +21,22 @@
                      class="card-img-top cabana-card-img">
                 <div th:if="${cabana.fotoUrl == null or #strings.isEmpty(cabana.fotoUrl)}"
                      class="cabana-card-placeholder d-flex align-items-center justify-content-center">
-                    <i class="bi bi-house-door" aria-hidden="true"></i>
-                    <span class="visually-hidden">Sin fotografía disponible</span>
+                    <span>Sin foto</span>
                 </div>
 
                 <div class="card-body d-flex flex-column">
                     <h3 class="card-title h5 fw-bold" style="color: #2D1A0E;" th:text="${cabana.nombre}"></h3>
                     <p class="card-text text-muted" th:if="${cabana.descripcion != null and !#strings.isEmpty(cabana.descripcion)}"
                        th:text="${cabana.descripcion}"></p>
-                    <p class="card-text text-muted" th:if="${cabana.descripcion == null or #strings.isEmpty(cabana.descripcion)}">
-                        Más información sobre esta cabaña próximamente.
-                    </p>
 
                     <ul class="list-unstyled small mb-3">
-                        <li><i class="bi bi-people me-2" style="color: #4A2E1B;"></i>
+                        <li>
                             <span th:text="${cabana.capacidad + ' huéspedes'}"></span>
                         </li>
                         <li th:if="${cabana.numHabitaciones != null}">
-                            <i class="bi bi-door-open me-2" style="color: #4A2E1B;"></i>
                             <span th:text="${cabana.numHabitaciones + ' habitaciones'}"></span>
                         </li>
                         <li th:if="${cabana.descripcionCamas != null and !#strings.isEmpty(cabana.descripcionCamas)}">
-                            <i class="bi bi-moon me-2" style="color: #4A2E1B;"></i>
                             <span th:text="${cabana.descripcionCamas}"></span>
                         </li>
                     </ul>
@@ -73,10 +66,9 @@
 
         <div class="d-flex align-items-center justify-content-center"
              style="background-color: #f1f3f5; border-radius: 8px; width: 215px; height: 74px; flex-shrink: 0;">
-            <i class="fa-solid fa-cloud-sun fs-1" style="color: #4A2E1B;"></i>
+            <i class="bi bi-cloud-sun fs-1" style="color: #4A2E1B;"></i>
         </div>
 
-        <!-- Descripción fija -->
         <p class="mb-0" style="color: #4A2E1B; font-size: 1.05rem; line-height: 1.5; max-width: 540px;">
             Clima fresco de montaña con temperaturas promedio entre 10 °C y 18 °C.
             Se recomienda traer abrigo ligero y ropa impermeable para las tardes de neblina.
@@ -87,19 +79,32 @@
 </div>
 
 
+<!-- Fragmento con el mapa de ubicación del lodge (Google Maps insertado) -->
+
+<div th:fragment="mapaUbicacion" class="mt-5 mb-4">
+
+    <h2 class="h4 fw-bold mb-3" style="color: #2D1A0E; font-size: 1.5rem;">Ubicación</h2>
+
+    <div class="ratio ratio-21x9 shadow-sm" style="border-radius: 12px; overflow: hidden; min-height: 300px;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2263.933569979985!2d-83.89103332392625!3d9.677275755584832!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa123453d0990f5%3A0x38f4530189bd4aeb!2sLas%20Bromelias%20Lodge!5e0!3m2!1ses-419!2scr!4v1796792839031!5m2!1ses-419!2scr"
+                style="border: 0;" allowfullscreen loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin" title="Mapa de Las Bromelias Lodge"></iframe>
+    </div>
+
+</div>
+
+
 <!-- Fragmento para mostrar un formulario de contacto-->
 
 <section th:fragment="contacto" class="py-5 bg-white" style="color: #4a2e1b;">
     <div class="container" style="max-width: 980px;">
 
-        <!-- Título principal centrado -->
         <h1 class="text-center fw-bold mb-5" style="color: #4a2e1b; font-size: 2.4rem;">
             Contáctanos
         </h1>
 
         <div class="row align-items-center g-4 g-lg-5">
 
-            <!-- Columna izquierda: Mensaje y texto alineados a la derecha -->
             <div class="col-md-5 text-md-end pe-md-4">
                 <h2 class="fw-bold mb-3" style="color: #4a2e1b; font-size: 1.85rem; line-height: 1.2;">
                     Tus mensajes y<br>
@@ -113,7 +118,6 @@
                 </p>
             </div>
 
-            <!-- Columna derecha: Tarjeta beige redondeada con formulario -->
             <div class="col-md-7">
                 <div class="p-4 p-sm-5"
                      style="background-color: #e8e3d5; border-radius: 14px;">

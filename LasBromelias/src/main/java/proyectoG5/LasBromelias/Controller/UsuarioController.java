@@ -21,8 +21,11 @@ import proyectoG5.LasBromelias.Service.UsuarioService;
 @RequestMapping("/admin/usuarios")
 public class UsuarioController {
 
+    //Solo un usuarios ADMIN puede ingresar al modulo de usuarios
+
     private final UsuarioService usuarioService;
 
+    //Traer lista de usuarios
     @GetMapping
     public String listar(@RequestParam(defaultValue = "false") boolean activo, Model model) {
         List<Usuario> usuarios = usuarioService.getUsuarios(activo);
@@ -39,6 +42,7 @@ public class UsuarioController {
         return "Admin/Usuarios/listado";
     }
 
+    //Guardar o actualizar Usuarios
     @PostMapping("/guardar")
     public String guardar(@ModelAttribute Usuario usuario,
                           @RequestParam(name = "rolesIds", required = false) List<Integer> rolesIds,
@@ -52,6 +56,7 @@ public class UsuarioController {
         }
     }
 
+    //Eliminar usuarios
     @PostMapping("/eliminar")
     public String desactivar(@RequestParam Long id, RedirectAttributes redirectAttributes) {
         try {

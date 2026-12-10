@@ -33,7 +33,7 @@ public class RegistroService {
         this.messageSource = messageSource;
     }
 
-    //Lee un texto de messages.properties en el idioma que el usuario tiene seleccionado
+    //Busca el texto de la clave en messages.properties según el idioma actual
     private String msg(String clave, Object... parametros) {
         return messageSource.getMessage(clave, parametros, LocaleContextHolder.getLocale());
     }
@@ -120,6 +120,7 @@ public class RegistroService {
         correoService.enviarCorreoHtml(usuario.getCorreo(), msg("registro.correo.recordar.asunto"), mensaje);
     }
 
+    //Correo personalizado que se enviara a los usuarios
     private String plantillaCorreo(Usuario usuario, String texto, String boton, String url) {
         return """
                 <div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#2D1A0E;">

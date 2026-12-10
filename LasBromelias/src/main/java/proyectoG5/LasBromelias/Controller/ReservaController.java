@@ -44,7 +44,8 @@ public class ReservaController {
         return "Reserva/formulario";
     }
 
-    //Cliente crea una nueva reserva
+    //Cliente crea una nueva reserva desde el modulo de clientes
+
     @PostMapping("/crear")
     public String crearReserva(
             @RequestParam("fechaEntrada") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaEntrada,
@@ -75,8 +76,9 @@ public class ReservaController {
             reserva.setMoneda("CRC");
 
             Reserva nuevaReserva = reservaService.crearReserva(reserva);
-            //Al crearla queda PENDIENTE_PAGO: se lleva al cliente al detalle para agregar servicios y pagar
+
             return "redirect:/cliente/reservas/" + nuevaReserva.getId();
+
         } catch (IllegalArgumentException | IllegalStateException e) {
             model.addAttribute("errorReserva", e.getMessage());
             model.addAttribute("cabanas", cabañaService.getCabanasDisponibles());
@@ -84,7 +86,8 @@ public class ReservaController {
         }
     }
 
-    //Detalle de una reserva del cliente (servicios extra, pago y cancelación)
+    //Detalle de una reserva del cliente. Aca puede elegir servicios extra o cancelarla o solo ver el detalle
+
     @GetMapping("/{idReserva:\\d+}")
     public String detalle(@PathVariable Long idReserva, Principal principal, Model model) {
         Optional<Reserva> resultado = reservaService.getReservaDeUsuario(idReserva, principal.getName());
@@ -111,7 +114,9 @@ public class ReservaController {
         return "Reserva/detalle";
     }
 
-    //Guardar los servicios extra elegidos (casilla + cantidad)
+    //Guarda los servicios extra que el cliente eligió para su reserva
+    //La ruta solo acepta un idReserva con numeros
+
     @PostMapping("/{idReserva:\\d+}/servicios")
     public String guardarServicios(@PathVariable Long idReserva,
                                    @RequestParam(value = "servicioIds", required = false) List<Long> servicioIds,
@@ -140,7 +145,7 @@ public class ReservaController {
         return "redirect:/cliente/reservas/" + idReserva;
     }
 
-    //Reportar el pago (ventana modal "Detalle de Pago")
+    //Reportar el pago
     @PostMapping("/{idReserva:\\d+}/pagar")
     public String pagar(@PathVariable Long idReserva,
                         @RequestParam(value = "metodo", required = false) String metodo,

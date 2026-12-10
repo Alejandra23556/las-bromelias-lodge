@@ -18,6 +18,8 @@ import proyectoG5.LasBromelias.Service.CabañaService;
 @RequestMapping("/admin/cabanas")
 public class CabanaController {
 
+    //Solo un usuarios ADMIN puede ingresar al modulo de cabañas
+
     private final CabañaService cabañaService;
 
     @GetMapping
@@ -26,6 +28,7 @@ public class CabanaController {
         return "Admin/Cabanas/listado";
     }
 
+    //Metodo para guardar o editar una cabaña
     @PostMapping("/guardar")
     public String guardar(
             @ModelAttribute("cabana") Cabaña cabana,
@@ -40,6 +43,7 @@ public class CabanaController {
         }
     }
 
+    //Metodo para eliminar una cabaña
     @PostMapping("/eliminar")
     public String eliminar(@RequestParam Long id, RedirectAttributes redirectAttributes) {
         try {
