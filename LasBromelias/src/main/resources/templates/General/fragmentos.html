@@ -46,8 +46,8 @@
                         <a class="nav-link custom-link dropdown-toggle" href="#" id="menuAdministracion" role="button"
                            data-bs-toggle="dropdown" aria-expanded="false" th:text="#{menu.administracion}">Administración</a>
                         <ul class="dropdown-menu admin-dropdown" aria-labelledby="menuAdministracion">
-                            <li><a class="dropdown-item" th:href="@{/admin/cabanas}"><span th:text="#{menu.admin.cabanas}">Administrar cabañas</span></a></li>
-                            <li><a class="dropdown-item" th:href="@{/admin/usuarios}"><span th:text="#{menu.admin.usuarios}">Administrar usuarios</span></a></li>
+                            <li><a class="dropdown-item" th:href="@{/admin/cabanas}"><i class="bi bi-house-gear me-2" aria-hidden="true"></i><span th:text="#{menu.admin.cabanas}">Administrar cabañas</span></a></li>
+                            <li><a class="dropdown-item" th:href="@{/admin/usuarios}"><i class="bi bi-people me-2" aria-hidden="true"></i><span th:text="#{menu.admin.usuarios}">Administrar usuarios</span></a></li>
                         </ul>
                     </li>
                 </ul>
@@ -58,7 +58,7 @@
                         <button class="btn btn-link custom-link text-decoration-none fw-semibold small dropdown-toggle px-1"
                                 type="button" id="menuIdioma" data-bs-toggle="dropdown" aria-expanded="false"
                                 th:title="#{menu.idioma}" th:attr="aria-label=#{menu.idioma}">
-                            <span th:text="${#locale.language == 'en'} ? 'EN' : 'ES'">ES</span>
+                            <i class="bi bi-globe2 me-1" aria-hidden="true"></i><span th:text="${#locale.language == 'en'} ? 'EN' : 'ES'">ES</span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end admin-dropdown idioma-dropdown" aria-labelledby="menuIdioma">
                             <li>
@@ -138,6 +138,32 @@
         <div class="banner-cabanas-contenido">
             <h2 id="titulo-cabanas" th:text="#{portada.cabanas.titulo}">Descubre Nuestras Cabañas</h2>
             <a class="btn btn-banner-cabanas" th:href="@{/cabanas}" th:text="#{portada.cabanas.boton}">Explorar Cabañas</a>
+        </div>
+    </section>
+
+    <section class="destacados-inicio container" aria-labelledby="titulo-destacados">
+        <h2 id="titulo-destacados" th:text="#{portada.destacados.titulo}">Lo que te espera</h2>
+        <div class="destacados-grid">
+            <div class="destacado">
+                <i class="bi bi-house-heart" aria-hidden="true"></i>
+                <h3 th:text="#{portada.destacados.espacio.titulo}">Hasta 6 personas</h3>
+                <p th:text="#{portada.destacados.espacio.texto}">Cada cabaña tiene 2 habitaciones y espacio para toda la familia.</p>
+            </div>
+            <div class="destacado">
+                <i class="bi bi-fire" aria-hidden="true"></i>
+                <h3 th:text="#{portada.destacados.chimenea.titulo}">Noches con chimenea</h3>
+                <p th:text="#{portada.destacados.chimenea.texto}">Pide leña extra con tu reserva y disfruta las noches frías de montaña.</p>
+            </div>
+            <div class="destacado">
+                <i class="bi bi-tree" aria-hidden="true"></i>
+                <h3 th:text="#{portada.destacados.naturaleza.titulo}">Rodeado de naturaleza</h3>
+                <p th:text="#{portada.destacados.naturaleza.texto}">Balcón con vista a la montaña, terraza y senderos alrededor.</p>
+            </div>
+            <div class="destacado">
+                <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                <h3 th:text="#{portada.destacados.reserva.titulo}">Reserva en línea</h3>
+                <p th:text="#{portada.destacados.reserva.texto}">Elige fechas disponibles y paga por SINPE o en recepción.</p>
+            </div>
         </div>
     </section>
 

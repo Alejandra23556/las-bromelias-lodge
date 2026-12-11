@@ -14,12 +14,13 @@
 <section th:fragment="listadoReservas" class="admin-page container py-5">
     <div class="admin-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <h1 class="mb-0" th:text="#{menu.recepcion}">Recepción</h1>
+            <h1 class="mb-1" th:text="#{menu.recepcion}">Recepción</h1>
+            <p class="mb-0" th:text="#{recepcion.subtitulo}">Gestión de reservas, pagos, check-in y check-out</p>
         </div>
         <div class="d-flex gap-2">
-            <a class="btn btn-outline-custom admin-primary-action" th:href="@{/recepcion/bitacora}" th:text="#{bitacora.ver}">Ver bitácora</a>
+            <a class="btn btn-outline-custom admin-primary-action" th:href="@{/recepcion/bitacora}"><i class="bi bi-journal-text me-2" aria-hidden="true"></i><span th:text="#{bitacora.ver}">Ver bitácora</span></a>
             <button type="button" class="btn btn-custom admin-primary-action" data-bs-toggle="modal" data-bs-target="#reservaManualModal">
-                <span th:text="#{recepcion.nueva}">Nueva reserva</span>
+                <i class="bi bi-calendar-plus me-2" aria-hidden="true"></i><span th:text="#{recepcion.nueva}">Nueva reserva</span>
             </button>
         </div>
     </div>
@@ -64,7 +65,7 @@
                 <label for="filtroHasta" class="form-label small mb-1" th:text="#{recepcion.hasta}">Hasta</label>
                 <input type="date" id="filtroHasta" name="hasta" class="form-control form-control-sm" th:value="${hasta}">
             </div>
-            <button type="submit" class="btn btn-sm btn-custom" th:text="#{recepcion.filtrar}">Filtrar</button>
+            <button type="submit" class="btn btn-sm btn-custom"><i class="bi bi-funnel me-1" aria-hidden="true"></i><span th:text="#{recepcion.filtrar}">Filtrar</span></button>
             <a class="btn btn-sm btn-outline-custom" th:href="@{/recepcion/reservas(filtro=${filtro},desde=${hoy},hasta=${hoy})}" th:text="#{recepcion.hoy}">Hoy</a>
             <a th:if="${desde != null or hasta != null or filtro != 'todas'}" class="btn btn-sm btn-link custom-link" th:href="@{/recepcion/reservas}" th:text="#{recepcion.limpiar}">Limpiar</a>
         </form>
@@ -122,7 +123,7 @@
                         <button th:if="${reserva.estado == 'PENDIENTE_PAGO'}" type="button" class="btn btn-sm btn-admin-edit me-1"
                                 data-bs-toggle="modal" data-bs-target="#pagoMostradorModal"
                                 th:attr="data-action=@{/recepcion/reservas/{id}/pago-mostrador(id=${reserva.id})},data-codigo=${reserva.codigo},data-huesped=${reserva.nombreHuesped},data-monto=${#numbers.formatDecimal(reserva.total, 1, 'WHITESPACE', 2, 'COMMA')} + ' ' + ${reserva.moneda}">
-                            <span th:text="#{recepcion.registrarPago}">Registrar pago</span>
+                            <i class="bi bi-cash me-1" aria-hidden="true"></i><span th:text="#{recepcion.registrarPago}">Registrar pago</span>
                         </button>
 
                         <!-- Ver comprobante y aceptar o rechazar -->
@@ -135,7 +136,7 @@
                                          data-metodo=${pago != null ? pago.metodo : '—'},
                                          data-comprobante=${pago != null and pago.numeroComprobante != null ? pago.numeroComprobante : '—'},
                                          data-fecha=${pago != null ? #temporals.format(pago.fechaReporte, 'dd/MM/yyyy HH:mm') : '—'}">
-                            <span th:text="#{recepcion.verificarPago}">Verificar pago</span>
+                            <i class="bi bi-receipt me-1" aria-hidden="true"></i><span th:text="#{recepcion.verificarPago}">Verificar pago</span>
                         </button>
 
                         <!-- Check in -->
@@ -145,7 +146,7 @@
                                 th:attr="data-action=@{/recepcion/reservas/{id}/checkin(id=${reserva.id})},data-boton='Check-in',data-peligro='false'"
                                 th:data-titulo="#{recepcion.checkin.titulo}"
                                 th:data-texto="#{recepcion.checkin.texto(${reserva.nombreHuesped},${reserva.codigo})}">
-                            Check-in
+                            <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Check-in
                         </button>
 
                         <!-- Check-out -->
@@ -155,7 +156,7 @@
                                 th:attr="data-action=@{/recepcion/reservas/{id}/checkout(id=${reserva.id})},data-boton='Check-out',data-peligro='false'"
                                 th:data-titulo="#{recepcion.checkout.titulo}"
                                 th:data-texto="#{recepcion.checkout.texto(${reserva.nombreHuesped},${reserva.codigo})}">
-                            Check-out
+                            <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Check-out
                         </button>
 
                         <!-- Cancelacion de reservas-->
@@ -167,7 +168,7 @@
                                 th:data-titulo="#{reserva.cancelar}"
                                 th:data-texto="#{recepcion.cancelar.texto(${reserva.codigo},${reserva.nombreHuesped})}"
                                 th:data-boton="#{reserva.cancelar}">
-                            <span th:text="#{comun.cancelar}">Cancelar</span>
+                            <i class="bi bi-x-circle me-1" aria-hidden="true"></i><span th:text="#{comun.cancelar}">Cancelar</span>
                         </button>
 
                         <span th:if="${reserva.estado == 'FINALIZADA' or reserva.estado == 'CANCELADA'}" class="text-muted small">—</span>
@@ -235,7 +236,7 @@
                 </div>
                 <div class="modal-footer admin-modal-footer">
                     <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal" th:text="#{comun.cancelar}">Cancelar</button>
-                    <button type="submit" class="btn btn-custom" th:text="#{recepcion.guardarReserva}">Guardar reserva</button>
+                    <button type="submit" class="btn btn-custom"><i class="bi bi-floppy me-2" aria-hidden="true"></i><span th:text="#{recepcion.guardarReserva}">Guardar reserva</span></button>
                 </div>
             </form>
         </div>
@@ -266,7 +267,7 @@
                 </div>
                 <div class="modal-footer admin-modal-footer">
                     <button type="submit" name="decision" value="rechazar" class="btn btn-admin-delete" th:text="#{recepcion.rechazar}">Rechazar</button>
-                    <button type="submit" name="decision" value="aprobar" class="btn btn-custom" th:text="#{recepcion.aceptarPago}">Aceptar pago</button>
+                    <button type="submit" name="decision" value="aprobar" class="btn btn-custom"><i class="bi bi-check2-circle me-2" aria-hidden="true"></i><span th:text="#{recepcion.aceptarPago}">Aceptar pago</span></button>
                 </div>
             </form>
         </div>
@@ -307,7 +308,7 @@
                 </div>
                 <div class="modal-footer admin-modal-footer">
                     <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal" th:text="#{comun.cancelar}">Cancelar</button>
-                    <button type="submit" class="btn btn-custom" th:text="#{recepcion.registrarPago}">Registrar pago</button>
+                    <button type="submit" class="btn btn-custom"><i class="bi bi-cash-coin me-2" aria-hidden="true"></i><span th:text="#{recepcion.registrarPago}">Registrar pago</span></button>
                 </div>
             </form>
         </div>
@@ -322,7 +323,7 @@
         <div class="modal-content admin-modal">
             <form id="accionReservaForm" th:action="@{/recepcion/reservas}" method="post">
                 <div class="modal-header admin-modal-header admin-modal-header-warning">
-                    <h2 class="modal-title fs-5" id="accionReservaTitle"><span th:text="#{comun.confirmar}">Confirmar</span></h2>
+                    <h2 class="modal-title fs-5" id="accionReservaTitle"><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i><span th:text="#{comun.confirmar}">Confirmar</span></h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
@@ -344,9 +345,10 @@
 <section th:fragment="bitacoraReservas" class="admin-page container py-5">
     <div class="admin-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <h1 class="mb-0" th:text="#{bitacora.titulo}">Bitácora de reservas</h1>
+            <h1 class="mb-1" th:text="#{bitacora.titulo}">Bitácora de reservas</h1>
+            <p class="mb-0" th:text="#{bitacora.subtitulo}">Historial de cambios de estado de cada reserva</p>
         </div>
-        <a class="btn btn-outline-custom admin-primary-action" th:href="@{/recepcion/reservas}" th:text="#{bitacora.volver}">Volver a recepción</a>
+        <a class="btn btn-outline-custom admin-primary-action" th:href="@{/recepcion/reservas}"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i><span th:text="#{bitacora.volver}">Volver a recepción</span></a>
     </div>
 
     <div class="admin-table-card">

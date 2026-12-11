@@ -142,7 +142,7 @@
 
         <div class="text-end mt-3" th:unless="${#lists.isEmpty(serviciosDisponibles)}">
             <button type="submit" class="btn btn-outline-custom rounded-2 px-4">
-                <span th:text="#{reserva.detalle.guardarServicios}">Guardar servicios</span>
+                <i class="bi bi-check2 me-1" aria-hidden="true"></i><span th:text="#{reserva.detalle.guardarServicios}">Guardar servicios</span>
             </button>
         </div>
     </form>
@@ -157,7 +157,7 @@
     </div>
 
     <div th:if="${reserva.estado == 'PAGO_POR_VERIFICAR'}" class="alert border-0 shadow-sm rounded-3" style="background-color: #ECE6DA; color: #4A2E1B;">
-        <span th:text="#{reserva.detalle.pagoRevision}">Pago en revisión por recepción.</span>
+        <i class="bi bi-hourglass-split me-2" aria-hidden="true"></i><span th:text="#{reserva.detalle.pagoRevision}">Pago en revisión por recepción.</span>
         <div th:unless="${#lists.isEmpty(pagos)}" class="small mt-2">
             <span th:text="#{reserva.detalle.metodo}">Método:</span> <strong th:text="${pagos[0].metodo}">SINPE</strong>
             <span th:if="${pagos[0].numeroComprobante}">, <span th:text="#{reserva.detalle.comprobante}">comprobante:</span> <strong th:text="${pagos[0].numeroComprobante}">123</strong></span>
@@ -166,14 +166,14 @@
 
     <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mt-4">
         <a th:href="@{/cliente/inicio}" class="btn btn-outline-custom rounded-2 px-4">
-            <span th:text="#{menu.misReservas}">Mis reservas</span>
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i><span th:text="#{menu.misReservas}">Mis reservas</span>
         </a>
         <div th:if="${pendientePago}" class="d-flex flex-column flex-sm-row gap-2">
             <button type="button" class="btn btn-outline-danger rounded-2 px-4" data-bs-toggle="modal" data-bs-target="#modalCancelar">
                 <span th:text="#{reserva.cancelar}">Cancelar reserva</span>
             </button>
             <button type="button" class="btn btn-custom rounded-2 px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalPago">
-                <span th:text="#{reserva.pagar}">Pagar reserva</span>
+                <i class="bi bi-credit-card me-1" aria-hidden="true"></i><span th:text="#{reserva.pagar}">Pagar reserva</span>
             </button>
         </div>
     </div>
